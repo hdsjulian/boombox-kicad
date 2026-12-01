@@ -19,3 +19,10 @@ B/production/old-fabrication-toolkit-*/
 
 # old screenshot, not part of the design
 B/where-is-audio-sheet-1.png
+
+# Fabrication Toolkit plugin output (use BOM-JLC.csv / CPL-JLC.csv / B-gerbers-JLC.zip instead)
+B/production/B.zip
+B/production/bom.csv
+B/production/positions.csv
+B/production/designators.csv
+B/production/netlist.ipc

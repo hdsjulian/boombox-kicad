@@ -221,9 +221,11 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
   - Pictures (refreshed 2026-12-01 from the final board): `B/layout-3d.png` (top | underside), `B/layout-copper.png`, `B/layout-inner2-power.png`, `B/placement-overview.png`, `B/layout-review-fixes.png` (eFuse/battery corner, DAC + input switch). `layout-amp-area.png` and `layout-boost-area.png` are older close-ups from before the review fixes.
 - **Production files (2026-12-01), in `B/production/`:**
   - `B-gerbers-JLC.zip`: Gerbers for all 4 copper layers, mask, paste, silkscreen, outline, plus PTH/NPTH drill files. Upload this to JLC.
-  - `BOM-JLC.csv` (88 lines, LCSC numbers) and `CPL-JLC.csv` (200 placed parts: 25 top, 175 underside) for JLC assembly. DNP parts (the pin headers, C46/C52, R5, R48/R49) and JP1 are left out.
+  - `BOM-JLC.csv` (75 lines, one per LCSC part, so JLC doesn't flag "multiple lines matched to the same part") and `CPL-JLC.csv` (200 placed parts: 25 top, 175 underside) for JLC assembly. DNP parts (the pin headers, C46/C52, R5, R48/R49) and JP1 are left out.
   - `assembly-top.pdf` / `assembly-bottom.pdf`: every part's name on the fab layer, for finding parts during bring-up (underside drawn mirrored, as seen from below).
   - `needs_check.txt`: parts whose rotation must be checked in JLC's placement preview (J8, J1/J2, J7, D1, D5, Q1, and U1/U2/U5/U9), and the through-hole parts.
+  - Use these two files rather than the Fabrication Toolkit's `bom.csv` / `positions.csv`: the toolkit splits one part over several lines when the value text differs (22 lines left unconfirmed at JLC, order quantity 0), and it turns U1/U2/U5/U9 by its name table.
+  - Keep KiCad closed while scripts change `B.kicad_pro`: on 2026-12-01 a KiCad session open since 26 Nov wrote its old in-memory settings back over the file (net classes and JLC rules lost; restored from git).
   - Older Fabrication Toolkit output from 30 Nov (before the review fixes) moved to `production/old-fabrication-toolkit-2026-11-30/`. Don't upload those.
 - **Ordering notes:**
   - Parts sit on both sides, so this is a double-sided assembly order at JLC (costs more than one side).
