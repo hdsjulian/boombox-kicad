@@ -1,0 +1,254 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9d6a5795-d443-47ab-92ae-46c797411a34")
+	(paper "A4")
+	(lib_symbols)
+	(text "LCSC field = JLC part number. DNP parts are optional. JP1-JP3 are copper jumpers, not in the BOM."
+		(exclude_from_sim no)
+		(at 19.05 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "07b7dc31-ed68-4406-979c-43652b9e0cc3")
+	)
+	(sheet
+		(at 171.45 19.05)
+		(size 38.1 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "171de531-dc8e-430b-83df-ba1741cc3d94")
+		(property "Sheetname" "UI"
+			(at 171.45 18.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ui.kicad_sch"
+			(at 171.45 39.9584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 19.05 19.05)
+		(size 38.1 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5f23a927-d7ac-4bb8-adba-62301ba2f76d")
+		(property "Sheetname" "Audio"
+			(at 19.05 18.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 19.05 39.9584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 69.85 19.05)
+		(size 38.1 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7880fdf4-cb98-4d35-aa0e-edb6bf83b9bc")
+		(property "Sheetname" "MCU"
+			(at 69.85 18.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 69.85 39.9584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 222.25 19.05)
+		(size 38.1 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7d56a12b-4352-41f9-ba5f-ff20ad2553b4")
+		(property "Sheetname" "Power"
+			(at 222.25 18.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 222.25 39.9584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 120.65 19.05)
+		(size 38.1 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b3b0b221-5cbf-4ad2-85c1-64ea74cf23e3")
+		(property "Sheetname" "Storage"
+			(at 120.65 18.3384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "storage.kicad_sch"
+			(at 120.65 39.9584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

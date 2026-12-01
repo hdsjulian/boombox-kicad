@@ -1,0 +1,135 @@
+(module "IND-SMD_L13.6-W12.6"
+	(layer F.Cu)
+	(tedit 6B0B8085)
+	(descr "IND-SMD_L13.6-W12.6 footprint")
+	(tags "IND-SMD_L13.6-W12.6 footprint C380137")
+	(attr smd)
+	(fp_text reference REF**
+		(at 0 -8.350013)
+		(layer F.SilkS)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text value IND-SMD_L13.6-W12.6
+		(at 0 8.350013)
+		(layer F.Fab)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center -6.800102 6.299975)
+		(end -6.77013 6.299975)
+		(layer Cmts.User)
+		(width 0.059995)
+	)
+	(fp_line
+		(start 6.858014 2.794006)
+		(end 6.858014 6.350013)
+		(layer F.SilkS)
+		(width 0.254001)
+	)
+	(fp_line
+		(start 6.858014 6.350013)
+		(end -6.858014 6.350013)
+		(layer F.SilkS)
+		(width 0.254001)
+	)
+	(fp_line
+		(start -6.858014 6.350013)
+		(end -6.858014 2.73114)
+		(layer F.SilkS)
+		(width 0.254001)
+	)
+	(fp_line
+		(start -6.858014 -2.794006)
+		(end -6.858014 -6.350013)
+		(layer F.SilkS)
+		(width 0.254001)
+	)
+	(fp_line
+		(start -6.858014 -6.350013)
+		(end 6.858014 -6.350013)
+		(layer F.SilkS)
+		(width 0.254001)
+	)
+	(fp_line
+		(start 6.858014 -6.350013)
+		(end 6.858014 -2.73114)
+		(layer F.SilkS)
+		(width 0.254001)
+	)
+	(pad 1 smd rect
+		(at -5.592583 0)
+		(size 4.484989 5)
+		(layers F.Cu F.Mask F.Paste)
+	)
+	(pad 2 smd rect
+		(at 5.592583 0)
+		(size 4.484989 5)
+		(layers F.Cu F.Mask F.Paste)
+	)
+	(fp_poly
+		(pts
+			(xy 4.299975 -1.750013)
+			(xy 6.8 -1.750013)
+			(xy 6.8 1.750013)
+			(xy 4.299975 1.750013)
+		)
+		(layer Cmts.User)
+		(width 0.15)
+	)
+	(fp_poly
+		(pts
+			(xy -6.8 -1.750013)
+			(xy -4.299975 -1.750013)
+			(xy -4.299975 1.750013)
+			(xy -6.8 1.750013)
+		)
+		(layer Cmts.User)
+		(width 0.15)
+	)
+	(fp_poly
+		(pts
+			(xy -6.8 6.3)
+			(xy 6.8 6.3)
+			(xy 6.8 -6.3)
+		)
+		(layer Cmts.User)
+		(width 0.15)
+	)
+	(fp_text user ${REFERENCE}
+		(at 0 0)
+		(layer F.Fab)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(model "${KIPRJMOD}/library/boombox.pretty/packages3d/IND-SMD_L13.6-W12.6.step"
+		(offset (xyz 0 0 0))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate (xyz 180 0 0))
+	)
+	(fp_rect
+		(start -8.09 -6.73)
+		(end 8.09 6.73)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+)

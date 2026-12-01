@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "boombox")(type "KiCad")(uri "${KIPRJMOD}/library/boombox.pretty")(options "")(descr "JLC parts"))
+)

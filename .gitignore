@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# local tools and scratch
+.venv-jlc/
+Claude outputs/
+
+# KiCad local state, backups and caches
+*.kicad_prl
+_autosave-*
+*-backups/
+fp-info-cache
+*.lck
+~*.lck
+\#auto_saved_files\#
+
+# outdated production output (made before the review fixes)
+B/production/old-fabrication-toolkit-*/
+
+# old screenshot, not part of the design
+B/where-is-audio-sheet-1.png

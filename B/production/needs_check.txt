@@ -1,0 +1,17 @@
+Confirm these rotations in JLC's placement preview (standard KiCad footprints, polarised):
+  J8 (USB_C_Receptacle_HRO_TYPE-C-31-M-12, Top)
+  J2 (JST_VH_B2P-VH_1x02_P3.96mm_Vertical, Top)
+  D1 (LED_0603_1608Metric, Top)
+  J7 (JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical, Top)
+  J1 (JST_VH_B2P-VH_1x02_P3.96mm_Vertical, Top)
+  D5 (D_SMA, Bottom)
+  Q1 (SOT-23, Bottom)
+
+Through-hole parts (JLC charges THT assembly; leave out of the order to solder by hand):
+  J1, J2, J7, J10
+
+Cross-check against the Fabrication Toolkit plugin's older placement file (30 Nov): 171 of 176 rotations agree.
+It disagrees on U1 (amp), U2 (DAC), U5 (CH224Q) and U9 (TPS54202): the plugin turns these JLC-library footprints
+by its name-based table (TSSOP/DFN/SOT-23 rules), this file does not, because footprints pulled from JLC's own
+library already match JLC's orientation. Check these four in JLC's preview first (pin 1 dot on the right corner).
+(C9 also differs, but C9 was turned on the board after that file was made.)
