@@ -106,6 +106,12 @@ td.dim{color:var(--muted)}
 tbody tr{cursor:pointer}
 tbody tr:hover td,tbody tr.sel td{background:var(--tint)}
 .nf{color:var(--muted);font-size:13px}
+details.all{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 22px}
+details.all>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font-weight:500;list-style:none;padding:8px 0}
+details.all>summary::-webkit-details-marker{display:none}
+details.all>summary::before{content:"+";font:500 20px var(--mono);color:var(--accent);width:1em;text-align:center}
+details.all[open]>summary::before{content:"\2212"}
+details.all>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .layers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;max-width:1240px!important;margin:0 auto;padding:0 max(16px,4vw)}
 .layers figure{margin:0}
 .layers .well{position:relative;aspect-ratio:1;background:var(--well);border:1px solid var(--line)}
@@ -164,16 +170,18 @@ footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
     <div class="step" data-at="0.81" data-rest="0.825" data-title="Speaker sockets" data-view="part" data-focus="J1 J2" data-helpers=""><span class="k">Step 19 of 22 · Amplifier</span><h4><span class="ref">J1 + J2</span>Speaker sockets</h4><p>JST VH 2-pin sockets on the bottom edge, made for the amp's current: left on J1, right on J2. The forest speakers use one driver each, so one socket can stay empty.</p><p class="who"></p></div>
     <div class="step" data-at="0.855" data-rest="0.87" data-title="Microphone socket" data-view="part" data-focus="J7" data-helpers="R36 R37 R38"><span class="k">Step 20 of 22 · Controls and sensing</span><h4><span class="ref">J7</span>Microphone socket</h4><p>JST PH 6-pin socket for an external I2S MEMS microphone (INMP441 or ICS-43434) on a cable. It shares the audio clocks with the DAC through 33 Ω resistors. The microphone is for mapping where the speakers hang, by sound.</p><p class="who"></p></div>
     <div class="step" data-at="0.90" data-rest="0.915" data-title="Controls" data-view="part" data-focus="SW1 SW2 SW3 SW4 SW5 SW6 SW7 D1" data-helpers="R35 C50 R16 R17"><span class="k">Step 21 of 22 · Controls and sensing</span><h4><span class="ref">SW1–SW7, D1</span>Buttons, slide switch, LED</h4><p>SW1 resets the ESP32, SW2 is boot and button 1, SW3–SW6 are spare buttons with no job yet, and SW7 is a slide switch whose meaning is still open. D1 is the status LED.</p><p class="who"></p></div>
-    <div class="step" data-at="0.945" data-rest="0.955" data-title="Explore" data-view="explore"><span class="k">Step 22 of 22</span><h4>Explore</h4><p>Drag to turn the board, click a part to see what it does, or pick one in the table below.</p><label class="pull">Lift main parts <input type="range" id="pull" min="0" max="1" step="0.01" value="0"></label><div id="pick">No part picked yet.</div></div>
+    <div class="step" data-at="0.945" data-rest="0.955" data-title="Explore" data-view="explore"><span class="k">Step 22 of 22</span><h4>Explore</h4><p>Drag to turn the board, click a part to see what it does, or pick one from the parts list below.</p><label class="pull">Lift main parts <input type="range" id="pull" min="0" max="1" step="0.01" value="0"></label><div id="pick">No part picked yet.</div></div>
   </div>
   <div class="multiples"></div>
 </div>
 
 <section class="col" id="parts">
   <h2>Every part</h2>
-  <p>All 216 parts on the board, in reference order. Click a row to show the part in the 3D model. Parts marked “not fitted” have pads on the board but aren't placed by JLC.</p>
-  <div class="find wide"><input id="q" type="search" placeholder="Search, e.g. boost, U7, 100n" aria-label="Search parts"><select id="blk" aria-label="Filter by block"><option value="">All blocks</option></select><span class="n" id="cnt"></span></div>
-  <div class="tbl wide"><table class="stack"><thead><tr><th>Ref</th><th>Value</th><th>What it does</th><th>Block</th><th>Side</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p>All 216 parts on the board, with what each one does. Open the list to search it or filter it by block, and click a row to show that part in the 3D model. Parts marked “not fitted” have pads on the board but aren't placed by JLC.</p>
+  <details class="all wide" id="allparts"><summary>Show all 216 parts</summary>
+  <div class="find"><input id="q" type="search" placeholder="Search, e.g. boost, U7, 100n" aria-label="Search parts"><select id="blk" aria-label="Filter by block"><option value="">All blocks</option></select><span class="n" id="cnt"></span></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Ref</th><th>Value</th><th>What it does</th><th>Block</th><th>Side</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </details>
 </section>
 
 <section class="col" id="layers">
