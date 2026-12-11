@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boomboxes forest speaker, part by part</title>
+<meta name="claude:search" content="A scroll-linked build explainer for a battery speaker made from a drain pipe, meant to hang in trees. As you scroll, the speaker explodes into its parts, a section shows air pressure inside the sealed box, a forest map shows sound arriving from several speakers, and a chart shows the battery over four days. Like an exploded-view assembly manual or a scrollytelling engineering page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&display=swap">
+<script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static')}catch(e){}</script>
+<style>
+/* VOICE  a build manual for collaborators: calm, exact, numbers marked as estimates
+   IDEA   an engineering field manual whose plates are working scroll scenes
+   PICTURE the drain-pipe speaker drawn at any state p: assembled, laid down, exploded; then section, forest map, battery chart
+   COLOUR forest green field, HT-pipe grey, signal orange accent; white by day, #0e1512 at night
+   LAYOUT 700px reading column; scenes break out to 1240px with sticky plate + step cards; phone: plate above steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#14201a,#e6ebe8);--muted:light-dark(#57625c,#a3ada8);--line:light-dark(#d7ddd9,#2c3631);--faint:light-dark(#f2f4f2,#16201b);--accent:light-dark(#e8500f,#ff7a3d);--tint:light-dark(#fdeee6,#3a2116);--forest:light-dark(#1f4535,#173328);--nav:0px;--mono:"IBM Plex Mono",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav) + 20px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px)}
+h2{font-size:clamp(28px,3.3vw,36px);margin:72px 0 16px}
+h3{font-size:21px;margin:32px 0 10px}
+p{margin:0 0 16px}
+code{font-family:var(--mono);font-size:.86em;background:var(--faint);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.col{max-width:1104px;margin:0 auto;padding:0 max(16px,4vw)}
+.col>*{max-width:700px}
+.col>.wide{max-width:none}
+.toc{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);background:var(--bg);padding:0 max(16px,4vw);z-index:30}
+.toc nav{display:flex;gap:18px;overflow-x:auto;flex:1;scrollbar-width:none;padding:12px 0}
+.toc nav a{flex:none;font-size:14px;text-decoration:none;color:var(--muted)}
+.toc nav a:hover{color:var(--ink)}
+.toc b{flex:none;font-size:15px;margin-right:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:var(--bg);font-size:14px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:900px){:root{--nav:56px}.toc{position:sticky;top:0;height:56px}}
+@media(max-width:899px){.toc{flex-wrap:wrap;padding-block:6px}.toc nav{order:3;flex-basis:100%;padding:4px 0 8px}}
+.hero{background:var(--forest);color:#f3f6f4;padding:52px 0 40px}
+.hero .lead{font-size:20px;line-height:1.5;margin:18px 0 0;color:#d6e2db}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px;color:#d6e2db}
+.hero .facts b{display:block;font-size:24px;color:#fff;font-weight:700;letter-spacing:-.01em}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1240px!important;margin:-26px auto 0;padding:0 max(16px,4vw)}
+.strip figure{margin:0}
+.strip canvas{width:100%;aspect-ratio:3/4;display:block;background:var(--faint);border:1px solid var(--line)}
+.strip figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.est{color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);padding-top:10px;margin-top:22px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;margin:8px 0 22px}
+th{text-align:left;border-bottom:1.5px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}
+td:first-child{font-weight:700}
+.num{text-align:right;white-space:nowrap}
+.scene{--k:1;position:relative;height:calc((var(--len) * var(--k) + 1) * (100svh - var(--nav)));margin:28px 0}
+.stage{position:sticky;top:var(--nav);z-index:2;pointer-events:none;height:calc(100svh - var(--nav));max-width:1240px;margin:0 auto;padding:14px max(16px,3vw) 16px;display:grid;grid-template-columns:minmax(0,1fr) min(380px,32%);gap:32px}
+.plate{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;min-height:0;background:var(--bg);pointer-events:auto;padding-bottom:8px}
+.cvwrap{position:relative;min-height:0;background:var(--faint)}.cvwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.readout{font:13px var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.readout b{color:var(--ink);font-weight:500}
+.rail{display:flex;gap:6px;flex-wrap:wrap}
+.rail button{min-width:44px;min-height:36px;border:1px solid var(--line);background:var(--bg);font:13px var(--mono)}
+.rail button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{position:absolute;inset:0;z-index:1;max-width:1240px;margin:0 auto;pointer-events:none}
+.step{position:absolute;right:max(16px,3vw);width:min(380px,32%);background:var(--bg);border:1px solid var(--line);padding:16px 18px 14px;pointer-events:auto;opacity:.38;transition:opacity .25s,border-color .25s;font-size:16px;line-height:1.55}
+.step.on{opacity:1;border-color:var(--ink)}
+.step h4{margin:0 0 6px;font-size:17px}
+.step p{margin:0 0 8px}
+.step .k{font-size:13px;color:var(--muted);display:block;margin-bottom:2px}
+.tog{min-height:44px;padding:0 14px;border:1px solid var(--accent);background:var(--bg);color:var(--accent);font-size:14px;margin-top:4px}
+.tog[aria-pressed=true]{background:var(--accent);color:#fff}
+.fv{font-weight:700;white-space:nowrap}
+.multiples{display:none;max-width:1240px;margin:0 auto;padding:0 max(16px,3vw);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 24px}
+.multiples figure{margin:0}
+.multiples canvas{width:100%;aspect-ratio:4/3.4;display:block;background:var(--faint)}
+.multiples figcaption{font-size:15px;line-height:1.5;margin-top:10px}
+.multiples figcaption h4{font-size:16px;margin:0 0 4px}
+.multiples .k{font-size:13px;color:var(--muted)}
+.scene[data-scene=spk] .multiples canvas{aspect-ratio:4/3}
+@media(max-width:899px){
+.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:62% minmax(0,1fr);gap:0;padding-top:0}.plate{padding-top:10px}
+.scene{--k:.6}
+.step{left:16px;right:16px;width:auto;font-size:15px}
+.readout span+span{display:none}
+.rail{gap:4px}.rail button{min-width:32px;flex:1}
+}
+html.static .scene{height:auto}
+html.static .scene .stage,html.static .scene .steps{display:none}
+html.static .multiples{display:grid}
+.open li{margin:0 0 10px}
+footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="toc">
+  <b>Boomboxes</b>
+  <nav aria-label="Sections"><a href="#parts">Parts</a><a href="#inside">Inside the box</a><a href="#forest">In the forest</a><a href="#power">Four days</a><a href="#open">Open questions</a></nav>
+  <button class="btn" id="motionBtn" type="button" aria-pressed="false">Show as still frames</button>
+</div>
+
+<header class="hero">
+  <div class="col">
+    <h1>The forest speaker, part by part</h1>
+    <p class="lead">Thirty to fifty identical speakers hang from branches for about four days. Each one is an uncut grey drain pipe with a driver firing down onto a printed cone, 16 cells in parallel and one ESP32 board. This page takes one apart, looks inside the sealed box, puts six of them in a forest and runs the battery for four days.</p>
+    <div class="facts"><div><b>328 mm</b>baffle to lid top</div><div><b>≈1.9 L</b>sealed air (est.)</div><div><b>16 × 18650</b>1S, ≈170 Wh</div><div><b>65 × 65 mm</b>4-layer board</div></div>
+  </div>
+</header>
+<div class="strip wide" id="heroStrip">
+  <figure><canvas role="img" aria-label="Speaker assembled, hanging"></canvas><figcaption>Hanging, assembled</figcaption></figure>
+  <figure><canvas role="img" aria-label="Lid and board lifted out"></canvas><figcaption>Lid and board out</figcaption></figure>
+  <figure><canvas role="img" aria-label="Cell holder and cells out"></canvas><figcaption>Cell holder out</figcaption></figure>
+  <figure><canvas role="img" aria-label="Fully exploded along the pipe axis"></canvas><figcaption>Exploded</figcaption></figure>
+</div>
+
+<section class="col" id="parts">
+  <h2>1 Ten parts on one axis</h2>
+  <p>Everything in the speaker leaves through one of the pipe's two ends. The lid end is the socket at the top: lid, board and cell holder come out there. The baffle end is the pipe's plain end at the bottom: reflector, baffle, driver and damping come out there. The pipe itself never moves, which is why it needs no cutting.</p>
+  <p>The figures are drawn from the dimensions in <code>cad/config.scad</code> (draft of 9 December). Nothing has been printed or test-fitted, and values flagged <code>[MEASURE]</code> there are still datasheet guesses.</p>
+</section>
+
+<div class="scene" id="sceneSpk" style="--len:7" data-scene="spk">
+  <div class="stage"><div class="plate">
+    <div class="readout"><span class="rd"><b>p = 0.00</b></span><span>dimensions from config.scad · DN110 · 45° cone</span></div>
+    <div class="cvwrap"><canvas role="img" aria-label="The speaker separates into its parts along the pipe axis as you scroll"></canvas></div>
+    <div class="rail" aria-label="Steps"></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-at="0" data-rest="0.03" data-title="Assembled"><span class="k">Step 1 of 8</span><h4>Hanging from a branch</h4><p>One grey pipe, 328 mm from baffle face to lid top, plus a 32 mm handle for the strap. The driver fires down onto a cone that hangs 95 mm below the baffle.</p></div>
+    <div class="step" data-at="0.06" data-rest="0.155" data-title="On its side"><span class="k">Step 2 of 8</span><h4>Lay it down first</h4><p>The view turns before anything moves, so every part can leave along one axis across the screen. The lid end now points to the upper right, the baffle end to the lower left.</p></div>
+    <div class="step" data-at="0.17" data-rest="0.34" data-title="Lid and board"><span class="k">Step 3 of 8</span><h4>Lid, then board</h4><p>The printed lid seals in the socket's own rubber seal, like a pipe end would. The board hangs 12 mm under it on standoffs, so it comes out with the lid. Then the lid lifts off the board. The leads need slack, and the driver lead needs a plug.</p></div>
+    <div class="step" data-at="0.35" data-rest="0.52" data-title="Cell holder"><span class="k">Step 4 of 8</span><h4>Cells out by the knob</h4><p>The holder hangs from the socket step and lifts out by its knob. The caps carry the two round holder PCBs with a fuse per cell. The 16 cells go in positive end up, 5 inside and 11 around.</p></div>
+    <div class="step" data-at="0.53" data-rest="0.62" data-title="Reflector"><span class="k">Step 5 of 8</span><h4>The other end: reflector first</h4><p>The 45° cone and its three struts bolt to the baffle rim, so they come off before anything else at this end. The rim radius is 60 mm, and the tip sits 30 mm below the driver.</p></div>
+    <div class="step" data-at="0.63" data-rest="0.80" data-title="Baffle and driver"><span class="k">Step 6 of 8</span><h4>Baffle with driver, then driver</h4><p>The baffle leaves the plain end with the driver still on it, then the driver leaves the baffle. The baffle is held by sealant plus three screws through the pipe wall. The driver seals on foam tape, so it stays removable.</p></div>
+    <div class="step" data-at="0.81" data-rest="0.88" data-title="Damping"><span class="k">Step 7 of 8</span><h4>Damping last</h4><p>The grid sits 6 mm above the magnet and keeps about 119 mm of polyester fleece off the driver's back.</p></div>
+    <div class="step" data-at="0.88" data-rest="1" data-title="Exploded"><span class="k">Step 8 of 8</span><h4>Exploded</h4><p>All ten groups on the pipe axis (dashed). Scroll back up and the speaker goes back together in reverse.</p></div>
+  </div>
+  <div class="multiples"></div>
+</div>
+
+<section class="col">
+  <h3>Parts per speaker</h3>
+  <table class="stack">
+    <thead><tr><th>Part</th><th>Made of</th><th>Fixing</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Pipe</td><td>HT DN110 × 250 polypropylene, uncut</td><td>None; socket up</td><td>Bought, €2.49 from 10</td></tr>
+      <tr><td>Lid + handle</td><td>ASA, printed</td><td>Socket rubber seal; IP67 button, M12 vent, M5 bleed screw</td><td>Drafted, replaces the bought plug</td></tr>
+      <tr><td>Board</td><td>ESP32-S3, 4 layers, JLC assembly</td><td>4 × M3 standoffs under the lid</td><td>Ready to order, untested</td></tr>
+      <tr><td>Cell holder</td><td>PETG body, 2 caps, cover, knob</td><td>Hangs on the socket step; M5 knob bolt + 3 × M3</td><td>Drafted; holder PCBs not drawn yet</td></tr>
+      <tr><td>Cells</td><td>16 × 18650, 1S16P</td><td>Push-in, leaf springs, fuse per cell</td><td>Owned (800), capacity unknown</td></tr>
+      <tr><td>Reflector + 3 struts</td><td>ASA, 45°, 60° or trumpet variant</td><td>M3 into baffle-rim facets</td><td>Drafted</td></tr>
+      <tr><td>Baffle</td><td>ASA, 136 × 118 mm flange</td><td>MS polymer + 3 screws through the pipe wall</td><td>Drafted for the Faital frame</td></tr>
+      <tr><td>Driver</td><td>FaitalPRO 4FE35 or 4FE42, 4 Ω</td><td>4 × M4 into inserts, foam gasket</td><td>A/B test pending</td></tr>
+      <tr><td>Damping</td><td>PETG grid + polyester fleece</td><td>Grid rests above the magnet</td><td>Drafted</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="col" id="inside">
+  <h2>2 Inside the sealed box</h2>
+  <p>A sealed box is a spring of air behind the cone. That spring is what makes the bass work, and it is also what turns two ordinary events into trouble: pushing a lid into a rubber seal, and the sun warming the pipe. The section below is drawn to scale. In it, scroll becomes first the lid's travel and then the air temperature, and the gauges show what the cone does.</p>
+</section>
+
+<div class="scene" id="sceneSec" style="--len:6" data-scene="sec">
+  <div class="stage"><div class="plate">
+    <div class="readout"><span class="rd"><b>p = 0.00</b></span><span>section to scale · cells drawn in elevation</span></div>
+    <div class="cvwrap"><canvas role="img" aria-label="Section through the speaker; the lid is pushed in and the gauges show box pressure and cone excursion"></canvas></div>
+    <div class="rail" aria-label="Steps"></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-at="0" data-rest="0.06" data-title="The air"><span class="k">Step 1 of 6</span><h4>About 1.9 litres of air</h4><p>The CAD estimate is about 1.9 L behind the driver. That's more than the brief's 1.3–1.5 L, because the socket's volume now counts. The tinted region is that air.</p></div>
+    <div class="step" data-at="0.14" data-rest="0.40" data-title="Lid going in"><span class="k">Step 2 of 6</span><h4>Scroll is the lid's travel</h4><p>Nothing happens until the lid's spigot reaches the rubber lip, about 18 mm into the socket. From there on, every millimetre traps another 9.5 cm³ of air in the box.</p></div>
+    <div class="step" data-at="0.43" data-rest="0.47" data-title="Lid home"><span class="k">Step 3 of 6</span><h4>The cone is pushed out</h4><p>Fully home, the lid has trapped <span class="fv" data-k="dv"></span>. In a linear model that pushes the cone <span class="fv" data-k="x"></span> outward, <span class="fv" data-k="xr"></span> its excursion limit. A real suspension hits its stops first, at more strain than anyone wants 50 times over.</p></div>
+    <div class="step" data-at="0.50" data-rest="0.60" data-title="Bleed screw"><span class="k">Step 4 of 6</span><h4>The bleed screw</h4><p>The fix in the CAD draft: take out the M5 bleed screw before fitting or pulling the lid, then put it back with its O-ring. The pressure falls to zero and the cone comes home.</p></div>
+    <div class="step" data-at="0.62" data-rest="0.80" data-title="Sun"><span class="k">Step 5 of 6</span><h4>Scroll is the air temperature</h4><p>In a fully airtight box, 10 °C of sun pushes the cone about <span class="fv" data-k="xt"></span> off centre (grey ghost). The M12 membrane vent lets the air equalise slowly, so the cone stays centred. At audio frequencies the box still acts sealed.</p></div>
+    <div class="step" data-at="0.82" data-rest="1" data-title="Antenna"><span class="k">Step 6 of 6</span><h4>Board and antenna</h4><p>Under the lid, the ESP32 antenna sits about 45 mm above the cell tops instead of a few millimetres. That solves conflict 4 in the master status. The board clears the holder knob by only 2.9 mm, so measure the socket depth before printing.</p></div>
+  </div>
+  <div class="multiples"></div>
+</div>
+
+<section class="col">
+  <p class="est">Model: isothermal air, driver as a piston on its suspension. Assumed values: 4FE42 Vas 1.8 L, Sd ≈ 52 cm², Xmax 2.83 mm, box 1.9 L, seal grip 18 mm, lid insertion 35 mm. The CAD notes quote about 300 cm³ of trapped air. That figure is reached if the seal grips near the mouth; with the 18 mm grip in config.scad it's <span class="fv" data-k="dv"></span>. Either way the cone ends up several times past Xmax.</p>
+</section>
+
+<section class="col" id="forest">
+  <h2>3 Playing together in a forest</h2>
+  <p>Suppose each speaker loops a different instrument. Network sync can make them start within about a millisecond of each other, and drift is a firmware chore, not a limit. The limit is the air: sound covers one metre every 2.9 ms. With speakers 12–20 m apart, the groove you hear depends on where you stand. As a rough guide for drums, under 10 ms between arrivals sounds tight, 10–30 ms loose and flammy, and beyond that like echoes.</p>
+</section>
+
+<div class="scene" id="sceneFor" style="--len:6" data-scene="for">
+  <div class="stage"><div class="plate">
+    <div class="readout"><span class="rd"><b>p = 0.00</b></span><span>plan of a 50 × 36 m patch of forest · c = 343 m/s</span></div>
+    <div class="cvwrap"><canvas role="img" aria-label="Map of six speakers in a forest; wavefronts spread and arrive at a listener; a timeline shows arrival times"></canvas></div>
+    <div class="rail" aria-label="Steps"></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-at="0" data-rest="0.03" data-title="Six speakers"><span class="k">Step 1 of 6</span><h4>Six instruments, perfect sync</h4><p>One instrument per speaker, 12–20 m apart, and one listener in a clearing. Assume the network is perfect: all six play the downbeat at exactly t = 0.</p></div>
+    <div class="step" data-at="0.06" data-rest="0.30" data-title="Scroll is time"><span class="k">Step 2 of 6</span><h4>Scroll is time</h4><p>The wavefronts spread at 343 m/s. Each instrument lands on the timeline below the moment its sound reaches the listener.</p></div>
+    <div class="step" data-at="0.36" data-rest="0.42" data-title="The flam"><span class="k">Step 3 of 6</span><h4>The flam</h4><p>The nearest instrument arrives at <span class="fv" data-k="first"></span> and the farthest at <span class="fv" data-k="last"></span>. That <span class="fv" data-k="spread"></span> spread sounds sloppy. The network did nothing wrong; the distances did.</p></div>
+    <div class="step" data-at="0.46" data-rest="0.70" data-title="Delay to align"><span class="k">Step 4 of 6</span><h4>Delay each speaker</h4><p>Now each speaker waits for the farthest travel time minus its own before playing. The far ones fire first, and all six land together at the clearing. The faint ticks are the arrivals without delays.</p></div>
+    <div class="step" data-at="0.74" data-rest="0.85" data-title="Only here"><span class="k">Step 5 of 6</span><h4>Tight only near the spot</h4><p>The tint shows the spread everywhere on the map, with these delays. Dark orange is under 10 ms, light orange under 25 ms. It is tight around the chosen spot and loosens as you walk away.</p></div>
+    <div class="step" data-at="0.86" data-rest="1" data-title="Your spot"><span class="k">Step 6 of 6</span><h4>Move the spot</h4><p>Click or tap the map to align the speakers somewhere else, or switch the delays off. The position mapping planned with the MEMS mic is what makes this possible.</p><button class="tog" type="button" data-t="comp" aria-pressed="true">Delays on</button></div>
+  </div>
+  <div class="multiples"></div>
+</div>
+
+<section class="col">
+  <p>So the drum machine works best as a few close clusters for rhythm, with sustained sounds (bass, pads, textures) spread wide where timing forgives. Or embrace it: the mix and the groove change as people walk, which is a piece in itself. At 80 dB at 1 m, a speaker is down to about 54 dB at 20 m before trees take their share, so each spot mostly hears its two or three nearest speakers anyway.</p>
+</section>
+
+<section class="col" id="power">
+  <h2>4 Will it last four days?</h2>
+  <p>The battery is the one part that sets how the installation must be run. The chassis estimate of three days at about 80 dB counted only the audio. Adding the radio makes it shorter, and nobody has measured the 800 cells yet.</p>
+</section>
+
+<div class="scene" id="scenePwr" style="--len:4" data-scene="pwr">
+  <div class="stage"><div class="plate">
+    <div class="readout"><span class="rd"><b>p = 0.00</b></span><span>energy left per speaker · estimates, not measured</span></div>
+    <div class="cvwrap"><canvas role="img" aria-label="Chart of battery energy over 120 hours for four ways of running the speaker"></canvas></div>
+    <div class="rail" aria-label="Steps"></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-at="0" data-rest="0.06" data-title="Watts"><span class="k">Step 1 of 4</span><h4>Where the watts go</h4><p>At about 80 dB average at 1 m, amp and boost draw about 1.6 W. An ESP32 with WiFi always on adds about 0.4 W, a fifth of the total. Light sleep with ESP-NOW sync is about 0.1 W. Four ways to run a speaker are shown above.</p></div>
+    <div class="step" data-at="0.10" data-rest="0.55" data-title="Scroll is time"><span class="k">Step 2 of 4</span><h4>Scroll is time</h4><p>Each speaker starts with about 155 Wh usable (170 Wh nominal, cut off at 3.2 V). Every line is the energy left. Playing nonstop with WiFi on, the speaker goes quiet after about 78 h, early on day 4.</p></div>
+    <div class="step" data-at="0.64" data-rest="0.74" data-title="Event over"><span class="k">Step 3 of 4</span><h4>When the event ends</h4><p>At 96 h only two plans are still playing: sleeping at night, or playing 3 dB quieter. Nonstop with the radio asleep misses by about 5 hours.</p></div>
+    <div class="step" data-at="0.78" data-rest="1" data-title="Worn cells"><span class="k">Step 4 of 4</span><h4>If the cells are tired</h4><p>The cells are used and untested. Try them at 80% of nominal:</p><button class="tog" type="button" data-t="worn" aria-pressed="false">Cells at 80%</button></div>
+  </div>
+  <div class="multiples"></div>
+</div>
+
+<section class="col" id="open">
+  <h2>5 Open questions</h2>
+  <ol class="open">
+    <li><b>Runtime.</b> Measure idle and playback current on the first board, with and without WiFi, then pick a schedule. Night sleep or −3 dB both make it in this model.</li>
+    <li><b>Peak current.</b> About 7 A from the pack with one driver at full volume and a low pack. The protection board and main fuse need at least 10 A.</li>
+    <li><b>Measure before printing.</b> Pipe and socket bore, socket depth, where the seal grips, driver frame and depth, cell length and cap height, spring height. All are flagged in <code>config.scad</code>.</li>
+    <li><b>Driver.</b> A/B between FaitalPRO 4FE35 and 4FE42. The baffle fits the Faital frame only.</li>
+    <li><b>Outside temperature: decided.</b> Take it from a phone weather app and send one value to all speakers a few times a day. A 5 °C error moves arrival times over 20 m by about 0.5 ms, far under the 10 ms that sounds tight. No extra sensor; the board and pack NTCs only protect against heat.</li>
+    <li><b>Cost.</b> Get JLC quotes for 5 and 50 four-layer, two-sided boards before committing.</li>
+    <li><b>Charging.</b> Cells are charged loose and screened in 12-slot chargers. An in-place charger add-on is parked.</li>
+  </ol>
+  <p>Sources: <code>claude/master-status.md</code>, <code>synopses/chassis-synopsis-2026-11-16.md</code> and <code>cad/</code> in the Boomboxes project, and <code>pcb-state.md</code> in the KiCad repo.</p>
+</section>
+
+<footer class="col">Boomboxes build explainer, December 2026. Geometry follows the CAD draft. Pressure, sync and battery figures are simple models; every one is an estimate until the prototype is measured.</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>clamp((p-a)/(b-a)),smooth=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.documentElement,C={};
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+function readColours(){for(const k of['bg','ink','muted','line','faint','accent','tint']){probe.style.color='var(--'+k+')';C[k]=getComputedStyle(probe).color}const m=C.bg.match(/[\d.]+/g).map(Number);C.dark=m[0]+m[1]+m[2]<300}
+const rgba=(c,a)=>{const m=c.match(/[\d.]+/g);return`rgba(${m[0]},${m[1]},${m[2]},${a})`};
+function prep(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);return[g,r.width,r.height]}
+const FONT='"IBM Plex Sans","Helvetica Neue",Arial,sans-serif',MONO='"IBM Plex Mono",Menlo,monospace';
+function label(g,t,x,y,col,align,size){g.font=(size||13)+'px '+FONT;g.textAlign=align||'center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=4;g.strokeStyle=C.bg;g.strokeText(t,x,y);g.fillStyle=col||C.ink;g.fillText(t,x,y)}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+
+/* ---------- 1 the speaker, exploded ---------- */
+const SPK=(()=>{
+  const F=(z0,z1,r0,r1,m,o={})=>({k:'f',z0,z1,r0,r1,m,x:o.x||0,y:o.y||0,hol:o.hol||0,pri:o.pri||0,inner:!!o.inner,cell:!!o.cell});
+  const B=(x0,x1,y0,y1,z0,z1,m,o={})=>({k:'b',x0,x1,y0,y1,z0,z1,m,inner:!!o.inner,pri:0});
+  const cellPos=[...Array(5)].map((_,i)=>{const a=(90+i*72)*Math.PI/180;return[17.5*Math.cos(a),17.5*Math.sin(a)]}).concat([...Array(11)].map((_,i)=>{const a=(90+180/11+i*360/11)*Math.PI/180;return[38*Math.cos(a),38*Math.sin(a)]}));
+  const parts=[
+    {id:'pipe',name:'Pipe, HT DN110 × 250',prims:[F(10,252,55,55,'pipe'),F(252,260,55,62.5,'pipe'),F(260,320,62.5,62.5,'pipe',{hol:55.3})],lab:[.14,-1,140,55]},
+    {id:'damp',name:'Damping grid + fleece',prims:[F(64.3,66.7,51.5,51.5,'petg',{inner:1}),F(66.7,185.9,51.3,51.3,'wool',{inner:1})],lab:[.87,1,125,51.3]},
+    {id:'driver',name:'Driver, 4FE35 or 4FE42',prims:[F(-11,-5,30,44,'cone'),F(-5,0,65,65,'frame'),F(0,12,44.75,44.75,'drv',{inner:1}),F(12,38.3,40.75,40,'drv',{inner:1}),F(38.3,58.3,40,40,'mag',{inner:1})],lab:[.79,1,30,44.75]},
+    {id:'baffle',name:'Baffle',prims:[F(0,10,68,68,'asa'),F(10,28,52.15,52.15,'asa',{hol:48.95,inner:1})],lab:[.71,-1,5,68]},
+    {id:'refl',name:'Reflector cone + 3 struts',prims:[F(-95,-35,60,2,'asa'),...[0,120,240].map(d=>{const a=d*Math.PI/180,x=64*Math.cos(a),y=64*Math.sin(a);return B(x-4,x+4,y-4,y+4,-89,5,'asa')})],lab:[.61,-1,-65,60]},
+    {id:'holder',name:'Cell holder',prims:[F(185.9,191.1,48.8,48.8,'petg2',{inner:1}),F(191.1,257,48.8,48.8,'petg',{inner:1}),F(257,260,52,52,'petg',{inner:1})],lab:[.43,-1,225,48.8]},
+    {id:'cells',name:'16 × 18650, all parallel',prims:cellPos.flatMap(([x,y])=>[F(195.6,260.8,9.3,9.3,'cell',{x,y,inner:1,cell:1}),F(260.8,261.8,4,4,'cap',{x,y,inner:1,cell:1})]),lab:[.51,1,228,47.3]},
+    {id:'top',name:'Caps, holder PCB, knob',prims:[F(260,263.9,48.8,48.8,'petg2',{inner:1}),F(263.9,266.5,46,46,'petg',{inner:1}),F(266.5,278.5,12,12,'asa',{inner:1})],lab:[.51,-1,265,48.8]},
+    {id:'board',name:'Board, 65 × 65 mm',prims:[B(-28.5,20.5,-27.7,21.3,281.4,306.4,'comp',{inner:1}),B(-36.5,28.5,-35.7,29.3,306.4,308,'pcb',{inner:1}),B(-25.5,-6.5,29.3,35.7,306.4,308,'ant',{inner:1})],lab:[.33,1,300,36.5]},
+    {id:'lid',name:'Lid: button, vent, bleed screw',prims:[F(285,320,55,55,'asa',{hol:52.4,inner:1}),F(308,320,65.7,65.7,'asa',{hol:63.3,pri:.5}),F(320,328,65.7,65.7,'asa'),F(328,336,9,9,'red',{x:40}),F(328,332,7,7,'mag',{x:-20,y:-25}),F(328,331,4.5,4.5,'cap',{x:-20,y:25}),B(-40,-32,-35,-25,328,362,'asa'),B(32,40,-35,-25,328,362,'asa'),B(-40,40,-35,-25,354,362,'asa')],lab:[.33,-1,330,65.7]}
+  ];
+  const moves={lid:[[.17,.25,250],[.27,.33,40]],board:[[.17,.25,250]],holder:[[.35,.43,150]],cells:[[.35,.43,150],[.45,.51,45]],top:[[.35,.43,150],[.45,.51,85]],refl:[[.53,.61,-235]],baffle:[[.63,.71,-165]],driver:[[.63,.71,-165],[.73,.79,-75]],damp:[[.81,.87,-185]]};
+  const MAT={pipe:'#a5abae',asa:'#4b525a',petg:'#3e7c5b',petg2:'#4f9270',drv:'#33363a',mag:'#26282b',frame:'#5d6268',cone:'#1d1e20',cell:'#2c6d93',cap:'#ccd0d4',wool:'#ebe5d2',comp:'#25282c',pcb:'#1f6b43',ant:'#c9a43a',red:'#d2401c'};
+  const off=(id,p)=>(moves[id]||[]).reduce((z,[a,b,d])=>z+d*smooth(seg(p,a,b)),0);
+  const moving=(id,p)=>(moves[id]||[]).some(([a,b])=>p>a&&p<b);
+  function shade(m,k,hi){let c=hex(MAT[m]).map(x=>x*k);if(hi){const a=hex('#e8500f');c=c.map((x,i)=>x*.75+a[i]*.25)}return`rgb(${c.map(x=>Math.round(clamp(x,0,255))).join(',')})`}
+  function cam(rho,tilt,s,ox,oy){const r=rho*Math.PI/180,t=tilt*Math.PI/180,U=[Math.sin(r),-Math.cos(r)],R=[Math.cos(r),Math.sin(r)],ct=Math.cos(t),st=Math.sin(t);
+    return{r,U,R,st,s,P:(x,y,z)=>{const u=z*ct+y*st;return[ox+s*(x*R[0]+u*U[0]),oy+s*(x*R[1]+u*U[1])]}}}
+  function bounds(p,rho,tilt){const c=cam(rho,tilt,1,0,0);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const add=q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])};
+    for(const pt of parts){const dz=off(pt.id,p);for(const pr of pt.prims){if(pr.k==='f'){for(const[z,r]of[[pr.z0,pr.r0],[pr.z1,pr.r1]]){const q=c.P(pr.x,pr.y,z+dz);for(const a of[-1,1])for(const b of[-1,1])add([q[0]+a*r*c.R[0]+b*r*c.st*c.U[0],q[1]+a*r*c.R[1]+b*r*c.st*c.U[1]])}}else for(const x of[pr.x0,pr.x1])for(const y of[pr.y0,pr.y1])for(const z of[pr.z0,pr.z1])add(c.P(x,y,z+dz))}}
+    return{x0,x1,y0,y1}}
+  const fitCache=new Map();
+  function fit(p,rho,tilt,W,H,mx,my){const key=[p,rho,tilt,W,H,mx,my].join();if(fitCache.has(key))return fitCache.get(key);const b=bounds(p,rho,tilt),s=Math.min((W-2*mx)/(b.x1-b.x0),(H-2*my)/(b.y1-b.y0)),o={s,ox:W/2-s*(b.x0+b.x1)/2,oy:H/2-s*(b.y0+b.y1)/2};fitCache.set(key,o);return o}
+  function drawF(g,pr,dz,c,hi,clipZ){
+    let z0=pr.z0+dz;const z1=pr.z1+dz;if(clipZ!==undefined){if(z1<=clipZ)return;z0=Math.max(z0,clipZ)}
+    const s=c.s,r0=pr.r0*s,r1=pr.r1*s,a=c.P(pr.x,pr.y,z0),b=c.P(pr.x,pr.y,z1),R=c.R,rm=Math.max(r0,r1),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    const gr=g.createLinearGradient(m[0]-R[0]*rm,m[1]-R[1]*rm,m[0]+R[0]*rm,m[1]+R[1]*rm);
+    gr.addColorStop(0,shade(pr.m,.62,hi));gr.addColorStop(.32,shade(pr.m,1.12,hi));gr.addColorStop(.7,shade(pr.m,.86,hi));gr.addColorStop(1,shade(pr.m,.52,hi));
+    g.fillStyle=gr;g.beginPath();g.ellipse(a[0],a[1],Math.max(r0,.1),Math.max(r0*c.st,.1),c.r,0,TAU);g.fill();
+    g.beginPath();g.moveTo(a[0]+R[0]*r0,a[1]+R[1]*r0);g.lineTo(b[0]+R[0]*r1,b[1]+R[1]*r1);g.lineTo(b[0]-R[0]*r1,b[1]-R[1]*r1);g.lineTo(a[0]-R[0]*r0,a[1]-R[1]*r0);g.closePath();g.fill();
+    const edge=C.dark?'rgba(255,255,255,.2)':'rgba(0,0,0,.3)';g.strokeStyle=edge;g.lineWidth=.8;
+    g.beginPath();g.ellipse(a[0],a[1],Math.max(r0,.1),Math.max(r0*c.st,.1),c.r,0,Math.PI);g.stroke();
+    g.beginPath();g.moveTo(a[0]+R[0]*r0,a[1]+R[1]*r0);g.lineTo(b[0]+R[0]*r1,b[1]+R[1]*r1);g.moveTo(a[0]-R[0]*r0,a[1]-R[1]*r0);g.lineTo(b[0]-R[0]*r1,b[1]-R[1]*r1);g.stroke();
+    if(r1>.3){g.beginPath();g.ellipse(b[0],b[1],r1,r1*c.st,c.r,0,TAU);g.fillStyle=shade(pr.m,1.2,hi);g.fill();g.stroke();
+      if(pr.hol){const ri=pr.hol*s;g.beginPath();g.ellipse(b[0],b[1],ri,ri*c.st,c.r,0,TAU);g.fillStyle=shade(pr.m,.32,false);g.fill();g.stroke()}}
+  }
+  function drawB(g,pr,dz,c,hi){const P=(x,y,z)=>c.P(x,y,z+dz),{x0,x1,y0,y1,z0,z1}=pr,edge=C.dark?'rgba(255,255,255,.2)':'rgba(0,0,0,.3)';
+    for(const[f,k]of[[[P(x0,y0,z0),P(x1,y0,z0),P(x1,y0,z1),P(x0,y0,z1)],.78],[[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)],1.1]]){g.beginPath();f.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=shade(pr.m,k,hi);g.fill();g.strokeStyle=edge;g.lineWidth=.8;g.stroke()}}
+  function render(g,W,H,p,opt={}){
+    const labels=opt.labels!==false&&W>=300,tc=opt.vertical?0:smooth(seg(p,.06,.15)),RH=W>=H*.75?58:0,rho=RH*tc,tilt=lerp(22,20,tc);
+    const my=labels?40:10,mx=labels?40:12;const A=opt.vertical?fit(p,0,22,W,H,10,10):fit(0,0,22,W,H,12,12),Bf=fit(1,RH,20,W,H,mx,my);
+    const c=cam(rho,tilt,lerp(A.s,Bf.s,tc),lerp(A.ox,Bf.ox,tc),lerp(A.oy,Bf.oy,tc));
+    if(tc<1){const h=c.P(0,-30,362);g.strokeStyle=rgba(C.muted,.8*(1-tc));g.lineWidth=2;g.beginPath();g.moveTo(h[0],h[1]);g.lineTo(h[0]+c.U[0]*400,h[1]+c.U[1]*400);g.stroke()}
+    const ax=seg(p,.87,.93);if(ax>0){const a=c.P(0,0,-345),b=c.P(0,0,700);g.save();g.setLineDash([5,5]);g.strokeStyle=rgba(C.accent,.7*ax);g.lineWidth=1.2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore()}
+    const bodyTop=260+off('holder',p),items=[];
+    for(const pt of parts){const dz=off(pt.id,p),hi=moving(pt.id,p);for(const pr of pt.prims){let key=pr.z1+dz+pr.pri;if(pr.inner&&pr.z1+dz>10&&pr.z0+dz<320)key-=5000;items.push({pr,dz,hi,key,k2:-pr.y||0})}}
+    items.sort((a,b)=>a.key-b.key||a.k2-b.k2);
+    for(const it of items){if(it.pr.k==='f')drawF(g,it.pr,it.dz,c,it.hi,it.pr.cell?bodyTop:undefined);else drawB(g,it.pr,it.dz,c,it.hi)}
+    if(!labels)return;
+    const placed=[];g.font='13px '+FONT;
+    const L=parts.filter(pt=>p>=pt.lab[0]).map(pt=>{const[at,side,z,r]=pt.lab,q=c.P(side*r,0,z+off(pt.id,p));return{name:pt.name,side,a:seg(p,at,at+.01),q}}).sort((a,b)=>a.q[0]-b.q[0]);
+    for(const l of L){const w=g.measureText(l.name).width+10,R=c.R;let d=34,x,y;const at=()=>{x=clamp(l.q[0]+l.side*R[0]*d,w/2+4,W-w/2-4);y=clamp(l.q[1]+l.side*R[1]*d,12,H-12)};at();
+      for(let k=0;k<6&&placed.some(r=>Math.abs(r.x-x)<(r.w+w)/2+4&&Math.abs(r.y-y)<18);k++){d+=18;at()}
+      placed.push({x,y,w});g.globalAlpha=l.a;g.strokeStyle=rgba(C.ink,.55);g.lineWidth=1;g.beginPath();g.moveTo(x,y-l.side*8);g.lineTo(l.q[0],l.q[1]);g.stroke();g.fillStyle=C.ink;g.beginPath();g.arc(l.q[0],l.q[1],2.2,0,TAU);g.fill();label(g,l.name,x,y);g.globalAlpha=1}
+  }
+  return{render};
+})();
+
+/* ---------- 2 section: pressure in the sealed box ---------- */
+const SEC=(()=>{
+  const P0=101325,V=.0019,Vas=.0018,Sd=.0052,XMAX=2.83,Cms=Vas/(1.18*343*343*Sd*Sd),kk=Cms*Sd*Sd*P0/V,A=Math.PI*55*55,GRIP=18,INS=35;
+  const resp=f=>({dp:P0*f/(1+kk),x:Cms*Sd*P0*f/(1+kk)*1000});
+  const dvAt=d=>d>GRIP?A*(d-GRIP):0;const full=resp(dvAt(INS)*1e-9/V),temp=resp(10/293.15);
+  const facts={dv:Math.round(dvAt(INS)/1000)+' cm³',x:full.x.toFixed(1)+' mm',xr:(full.x/XMAX).toFixed(1)+' times',xt:temp.x.toFixed(1)+' mm'};
+  function state(p){const d=lerp(-25,INS,seg(p,.14,.42)),bleed=smooth(seg(p,.50,.58)),T=10*seg(p,.62,.78);const f=dvAt(d)*1e-9/V*(1-bleed);return{d,bleed,T,lift:INS-d,sealed:d>=GRIP,...resp(f),ghost:resp(T/293.15),ant:smooth(seg(p,.82,.88)),air:p<.12?1:0}}
+  function render(g,W,H,p){
+    const s=state(p),side=W>=560,sw=side?W*.56:W,sh=side?H:H*.6,k=Math.min((sw-24)/250,(sh-24)/478),cx=sw*.58,base=12+k*(372)+(sh-24-k*478)/2;
+    const X=x=>cx+x*k,Z=z=>base-z*k,rect=(x0,x1,z0,z1,f)=>{g.fillStyle=f;g.fillRect(X(Math.min(x0,x1)),Z(Math.max(z0,z1)),Math.abs(x1-x0)*k,Math.abs(z1-z0)*k)},sym=(x0,x1,z0,z1,f)=>{rect(x0,x1,z0,z1,f);rect(-x0,-x1,z0,z1,f)};
+    const wall=C.dark?'#6f777b':'#8e959a',prt=C.dark?'#7c8a83':'#4b525a',pg='#3e7c5b',lt=s.lift,airA=s.sealed?.1+.5*clamp(s.dp/6000):.08;
+    // air
+    const top=s.sealed?320+lt:320;rect(-48.95,48.95,10,28,rgba(C.accent,airA));rect(-52.3,52.3,28,260,rgba(C.accent,airA));rect(-55.3,55.3,260,top,rgba(C.accent,airA));
+    // pipe + socket
+    sym(52.3,55,10,252,wall);g.fillStyle=wall;for(const sg of[1,-1]){g.beginPath();g.moveTo(X(sg*52.3),Z(252));g.lineTo(X(sg*55),Z(252));g.lineTo(X(sg*62.5),Z(260));g.lineTo(X(sg*55.3),Z(260));g.closePath();g.fill()}sym(55.3,62.5,260,320,wall);
+    g.fillStyle=s.sealed?C.accent:C.ink;for(const sg of[1,-1]){g.beginPath();g.arc(X(sg*54.3),Z(302),Math.max(2,2.2*k),0,TAU);g.fill()}
+    // damping, holder, cells
+    rect(-51.3,51.3,66.7,185.9,C.dark?'rgba(235,229,210,.28)':'rgba(214,204,174,.55)');rect(-51.5,51.5,64.3,66.7,pg);
+    rect(-48.8,48.8,185.9,260,pg);rect(-52,52,257,260,pg);rect(-48.8,48.8,260,266.5,'#4f9270');rect(-12,12,266.5,278.5,prt);
+    for(const x of[-38,-19,0,19,38]){rect(x-9.3,x+9.3,195.6,260.8,'#2c6d93');rect(x-4,x+4,260.8,261.8,'#ccd0d4')}
+    // driver
+    g.fillStyle=C.dark?'#555a60':'#33363a';g.beginPath();g.moveTo(X(-44.75),Z(0));g.lineTo(X(44.75),Z(0));g.lineTo(X(40),Z(38.3));g.lineTo(X(-40),Z(38.3));g.closePath();g.fill();rect(-40,40,38.3,58.3,C.dark?'#3a3e43':'#26282b');
+    const xc=s.x,gx=s.ghost.x;
+    if(gx>.05&&s.T>0){g.save();g.globalAlpha=.4;g.fillStyle=C.muted;g.beginPath();g.moveTo(X(-44),Z(-5-gx*0));g.lineTo(X(44),Z(-5));g.lineTo(X(30),Z(-11-gx));g.lineTo(X(-30),Z(-11-gx));g.closePath();g.fill();g.restore()}
+    g.fillStyle=Math.abs(xc)>XMAX?C.accent:(C.dark?'#c9ced3':'#1d1e20');g.beginPath();g.moveTo(X(-44),Z(-5));g.lineTo(X(44),Z(-5));g.lineTo(X(30),Z(-11-xc));g.lineTo(X(-30),Z(-11-xc));g.closePath();g.fill();
+    rect(-65,65,-5,0,'#5d6268');
+    // baffle
+    rect(-68,68,0,10,prt);sym(48.95,52.15,10,28,prt);
+    // reflector + struts
+    g.fillStyle=prt;g.beginPath();g.moveTo(X(-60),Z(-95));g.lineTo(X(0),Z(-35));g.lineTo(X(60),Z(-95));g.lineTo(X(55.8),Z(-95));g.lineTo(X(0),Z(-39.2));g.lineTo(X(-55.8),Z(-95));g.closePath();g.fill();
+    g.strokeStyle=prt;g.lineWidth=Math.max(2,4*k);for(const sg of[1,-1]){g.beginPath();g.moveTo(X(sg*66),Z(5));g.lineTo(X(sg*62),Z(-89));g.stroke()}
+    // lid + board (move together)
+    const L=z=>z+lt;
+    rect(-36.5,28.5,L(306.4),L(308),s.ant?rgba('rgb(232,80,15)',.4+.6*s.ant):'#1f6b43');rect(-28.5,20.5,L(281.4),L(306.4),'#25282c');
+    sym(52.4,55,L(285),L(320),prt);sym(63.3,65.7,L(308),L(320),prt);rect(-65.7,65.7,L(320),L(328),prt);
+    rect(31,49,L(294),L(336),'#d2401c');rect(-40,-32,L(328),L(362),prt);rect(32,40,L(328),L(362),prt);rect(-40,40,L(354),L(362),prt);
+    const bo=s.bleed>0&&s.bleed<1?1:0;rect(-23,-17,L(322)+bo*0,L(331)+8*smooth(Math.min(s.bleed*3,1))*(1-seg(p,.58,.6)),C.dark?'#c9ced3':'#9aa0a6');
+    // leads
+    if(s.ant>0){g.save();g.globalAlpha=s.ant;g.strokeStyle=C.accent;g.lineWidth=1.5;g.setLineDash([4,3]);
+      g.beginPath();g.moveTo(X(-20),Z(L(281)));g.bezierCurveTo(X(-45),Z(275),X(-44),Z(272),X(-30),Z(266.5));g.stroke();
+      g.beginPath();g.moveTo(X(10),Z(L(281)));g.bezierCurveTo(X(50),Z(275),X(50),Z(200),X(50),Z(150));g.lineTo(X(44),Z(10));g.stroke();g.restore();
+      const xa=74,za=L(307),zb=261.8;g.strokeStyle=C.accent;g.lineWidth=1.2;g.globalAlpha=s.ant;g.beginPath();g.moveTo(X(xa),Z(za));g.lineTo(X(xa),Z(zb));g.moveTo(X(xa-4),Z(za));g.lineTo(X(xa+4),Z(za));g.moveTo(X(xa-4),Z(zb));g.lineTo(X(xa+4),Z(zb));g.stroke();
+      label(g,Math.round(za-zb)+' mm',X(xa)+6,Z((za+zb)/2),C.accent,'left');label(g,'antenna (board edge)',X(xa)+6,Z(za)-2,C.ink,'left',12);label(g,'cell tops',X(xa)+6,Z(zb)+10,C.ink,'left',12);label(g,'leads, with slack',X(-56)-4,Z(215),C.accent,'right',12);g.globalAlpha=1}
+    // part labels (left of the pipe)
+    const la=1-seg(p,.10,.14);if(la>0&&W>=360){g.globalAlpha=la;const ll=[['lid',L(324)],['board',L(296)],['cells',228],['fleece',125],['driver',30],['baffle',5],['reflector',-70]];for(const[t,z]of ll){g.strokeStyle=rgba(C.ink,.5);g.lineWidth=1;g.beginPath();g.moveTo(X(-70),Z(z));g.lineTo(X(-60),Z(z));g.stroke();label(g,t,X(-73),Z(z),C.ink,'right',12)}label(g,'≈ 1.9 L air',X(0),Z(125),C.ink,'center',14);g.globalAlpha=1}
+    if(p<.5&&p>.12)label(g,'seal lip',X(66),Z(302),s.sealed?C.accent:C.muted,'left',12);
+    // gauges
+    const gx0=side?sw+8:16,gw=side?W-sw-24:W-32,gy=side?Math.max(24,H*.18):sh+18,rowH=side?Math.min(70,H*.13):Math.min(56,(H-sh-40)/3);
+    const bar=(y,lab,val,max,txt,mark,mlab,ghost)=>{g.font='13px '+FONT;g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=C.muted;g.fillText(lab,gx0,y);g.fillStyle=C.ink;g.font='500 15px '+MONO;g.textAlign='right';g.fillText(txt,gx0+gw,y);
+      const by=y+8,bh=Math.max(8,rowH*.22);g.fillStyle=rgba(C.ink,.08);g.fillRect(gx0,by,gw,bh);g.fillStyle=C.accent;g.fillRect(gx0,by,gw*clamp(val/max),bh);
+      if(ghost!==undefined&&ghost>0){g.fillStyle=rgba(C.muted,.55);g.fillRect(gx0+gw*clamp(ghost/max)-1,by-4,2,bh+8)}
+      if(mark!==undefined){const mx=gx0+gw*mark/max;g.fillStyle=C.ink;g.fillRect(mx-1,by-4,2,bh+8);g.font='12px '+FONT;g.textAlign='center';g.fillText(mlab,mx,by+bh+14)}};
+    bar(gy,'Lid in the socket',clamp(s.d,0,35),35,Math.max(0,s.d).toFixed(0)+' mm',GRIP,'seal grips');
+    bar(gy+rowH,'Box pressure',s.dp/1000,6,(s.dp/1000).toFixed(2)+' kPa',undefined,'',s.T>0?s.ghost.dp/1000:undefined);
+    bar(gy+2*rowH,'Cone pushed out',s.x,14,s.x.toFixed(1)+' mm',XMAX,'Xmax',s.T>0?s.ghost.x:undefined);
+    g.font='13px '+FONT;g.textAlign='left';g.fillStyle=C.muted;const ty=side?gy+3*rowH+4:H-8;
+    const lines=[`Bleed screw: ${s.bleed>0&&p<.6?'out':'in'}`,`Air: ${(20+s.T).toFixed(1)} °C${s.T>0?' · vent breathing':''}`];
+    if(side)lines.forEach((t,i)=>g.fillText(t,gx0,ty+i*20));else g.fillText(lines.join(' · '),gx0,Math.min(H-8,ty));
+    if(s.T>0&&side){g.fillStyle=C.muted;g.fillText('grey mark: same box with no vent',gx0,ty+44)}
+  }
+  return{render,facts};
+})();
+
+/* ---------- 3 forest: sync and delay ---------- */
+const FOR=(()=>{
+  const c=343,AW=50,AH=36,SP=[['Kick',24,14],['Snare',8,10],['Hats',34,26],['Bass',12,26],['Pad',36,10],['Perc',22,32]].map(([n,x,y])=>({n,x,y}));
+  const st={comp:true,ax:20,ay:18};
+  const dist=(s,x,y)=>Math.hypot(s.x-x,s.y-y);
+  const delays=on=>{if(!on)return SP.map(()=>0);const d=SP.map(s=>dist(s,st.ax,st.ay)/c*1000),m=Math.max(...d);return d.map(v=>m-v)};
+  const arr=(on,x,y)=>{const dl=delays(on);return SP.map((s,i)=>dl[i]+dist(s,x,y)/c*1000)};
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const trees=[...Array(140)].map(()=>[rnd()*AW,rnd()*AH,.25+rnd()*.45]);
+  const raw0=arr(false,20,18),facts={first:Math.min(...raw0).toFixed(0)+' ms',last:Math.max(...raw0).toFixed(0)+' ms',spread:(Math.max(...raw0)-Math.min(...raw0)).toFixed(0)+' ms'};
+  let lastMap=null;
+  function state(p){if(p<.45)return{on:false,t:70*seg(p,.06,.34),heat:0};if(p<.86)return{on:true,t:70*seg(p,.46,.72),heat:smooth(seg(p,.74,.84)),ghost:true};return{on:st.comp,t:70,heat:1,ghost:st.comp}}
+  function render(g,W,H,p){
+    const s=state(p),mapH=H*.62,k=Math.min((W-24)/AW,(mapH-20)/AH),ox=(W-AW*k)/2,oy=10+(mapH-10-AH*k)/2,X=x=>ox+x*k,Y=y=>oy+y*k;lastMap={ox,oy,k};
+    g.fillStyle=C.dark?'#121c17':'#e8eee9';g.fillRect(X(0),Y(0),AW*k,AH*k);
+    for(const[x,y,r]of trees){g.fillStyle=rgba(C.dark?'rgb(120,160,135)':'rgb(60,110,80)',.28);g.beginPath();g.arc(X(x),Y(y),r*k,0,TAU);g.fill()}
+    if(s.heat>0){for(let x=0;x<AW;x++)for(let y=0;y<AH;y++){const a=arr(s.on,x+.5,y+.5),sp=Math.max(...a)-Math.min(...a);const al=sp<10?.55:sp<25?.22:0;if(al){g.fillStyle=rgba(C.accent,al*s.heat);g.fillRect(X(x),Y(y),k+.5,k+.5)}}}
+    const dl=delays(s.on),lx=st.ax,ly=st.ay,at=arr(s.on,lx,ly);
+    g.save();g.beginPath();g.rect(X(0),Y(0),AW*k,AH*k);g.clip();
+    SP.forEach((sp,i)=>{const r=c*(s.t-dl[i])/1000;if(r>0){g.strokeStyle=rgba(C.ink,.55*(1-.6*clamp(r/30)));g.lineWidth=1.4;g.beginPath();g.arc(X(sp.x),Y(sp.y),r*k,0,TAU);g.stroke()}
+      if(s.t>=at[i]){g.strokeStyle=rgba(C.accent,.6);g.lineWidth=1;g.beginPath();g.moveTo(X(sp.x),Y(sp.y));g.lineTo(X(lx),Y(ly));g.stroke()}});
+    g.restore();
+    SP.forEach((sp,i)=>{g.fillStyle=C.ink;g.beginPath();g.arc(X(sp.x),Y(sp.y),5,0,TAU);g.fill();label(g,sp.n+(s.on&&dl[i]>0.05?` · waits ${dl[i].toFixed(0)} ms`:''),X(sp.x),Y(sp.y)-13,C.ink,'center',12)});
+    g.beginPath();g.arc(X(lx),Y(ly),7,0,TAU);g.fillStyle=C.bg;g.fill();g.lineWidth=2.5;g.strokeStyle=C.accent;g.stroke();label(g,'listener',X(lx),Y(ly)+17,C.accent,'center',12);
+    g.fillStyle=C.ink;g.fillRect(X(1),Y(AH-1.6),10*k,2);label(g,'10 m',X(1)+5*k,Y(AH-1.6)-9,C.ink,'center',12);
+    g.font='500 14px '+MONO;g.textAlign='right';g.textBaseline='top';g.fillStyle=C.ink;g.fillText('t = '+s.t.toFixed(1)+' ms',W-8,8);
+    // timeline
+    const tx0=W<480?50:64,tx1=W-14,ty0=mapH+18,ty1=H-24,T=v=>tx0+v/80*(tx1-tx0),rh=(ty1-ty0)/SP.length,f0=Math.min(...at);
+    g.fillStyle=rgba(C.accent,.1);g.fillRect(T(f0),ty0-4,T(f0+10)-T(f0),ty1-ty0+4);
+    g.strokeStyle=C.line;g.lineWidth=1;g.beginPath();for(let v=0;v<=80;v+=10){g.moveTo(T(v),ty0-4);g.lineTo(T(v),ty1)}g.stroke();
+    g.fillStyle=C.muted;g.font='12px '+MONO;g.textAlign='center';g.textBaseline='top';for(let v=0;v<=80;v+=W<480?20:10)g.fillText(v+(v===80?' ms':''),Math.min(T(v),tx1-14),ty1+4);
+    const raw=arr(false,lx,ly);
+    SP.forEach((sp,i)=>{const y=ty0+rh*(i+.5);label(g,sp.n,tx0-8,y,C.muted,'right',12);
+      if(s.ghost){g.fillStyle=rgba(C.ink,.22);g.fillRect(T(raw[i])-1,y-rh*.32,2,rh*.64)}
+      if(s.t>dl[i]){g.fillStyle=rgba(C.muted,.5);g.fillRect(T(dl[i])-1,y-1,Math.max(0,T(Math.min(s.t,at[i]))-T(dl[i])),2)}
+      if(s.t>=at[i]){g.fillStyle=C.accent;g.fillRect(T(at[i])-2,y-rh*.36,4,rh*.72)}});
+    if(s.t>=Math.max(...at)){const sp=Math.max(...at)-f0;label(g,sp<1?'all six together':'spread '+sp.toFixed(0)+' ms',T(Math.max(...at))+8,ty0+4,sp<10?C.accent:C.ink,'left',13)}
+  }
+  function hit(x,y){if(!lastMap)return false;const{ox,oy,k}=lastMap,mx=(x-ox)/k,my=(y-oy)/k;if(mx<0||my<0||mx>AW||my>AH)return false;st.ax=mx;st.ay=my;return true}
+  return{render,st,hit,facts};
+})();
+
+/* ---------- 4 power over four days ---------- */
+const PWR=(()=>{
+  const S=[{n:'Nonstop, WiFi always on',a:1.6,r:.4},{n:'Nonstop, radio in light sleep',a:1.6,r:.1},{n:'16 h a day, deep sleep at night',a:1.6,r:.1,night:.03},{n:'Nonstop, 3 dB quieter',a:.8,r:.1}];
+  const st={worn:false},E=()=>st.worn?124:155,HMAX=120,DT=.25;
+  const pw=(s,h)=>s.night&&((10+h)%24)<8?s.night:s.a+s.r;
+  function curves(){return S.map(s=>{let e=E(),dead=null;const pts=[e];for(let h=DT;h<=HMAX+1e-9;h+=DT){e-=pw(s,h-DT/2)*DT;if(e<=0&&dead===null)dead=h;pts.push(Math.max(0,e))}return{pts,dead}})}
+  function tAt(p){if(p<.10)return 0;if(p<.62)return 96*seg(p,.10,.62);if(p<.66)return 96;return lerp(96,120,seg(p,.66,.76))}
+  function render(g,W,H,p){
+    const t=tAt(p),cv=curves(),narrow=W<520,bx0=narrow?12:18,bw=W-bx0-14,bh=narrow?14:16,byT=14;
+    g.font='12px '+FONT;g.textAlign='left';g.textBaseline='middle';
+    const bmax=2.2,lw=narrow?0:220,bx=bx0+lw,bwid=W-bx-60;
+    S.forEach((s,i)=>{const y=byT+i*(bh+(narrow?16:8));if(narrow){g.fillStyle=C.ink;g.fillText(s.n,bx0,y);}else{g.fillStyle=C.ink;g.fillText(s.n,bx0,y+bh/2)}
+      const yy=narrow?y+9:y;const sx=narrow?bx0:bx,sw2=narrow?W-bx0-70:bwid;g.fillStyle=C.accent;g.fillRect(sx,yy,sw2*s.a/bmax,bh*.7);g.fillStyle=rgba(C.accent,.45);g.fillRect(sx+sw2*s.a/bmax,yy,sw2*s.r/bmax,bh*.7);
+      g.fillStyle=C.muted;g.font='12px '+MONO;g.fillText((s.a+s.r).toFixed(1)+' W'+(s.night?' / night 0.03':''),sx+sw2*(s.a+s.r)/bmax+6,yy+bh*.35);g.font='12px '+FONT});
+    const leg=byT+4*(bh+(narrow?16:8))+(narrow?10:4);g.fillStyle=C.muted;g.fillText('solid: audio (amp + boost) · light: ESP32 radio',bx0,leg);
+    const cx0=narrow?40:52,cx1=W-(narrow?14:150),cy0=leg+30,cy1=H-28,Xh=h=>cx0+h/HMAX*(cx1-cx0),Ye=e=>cy1-e/160*(cy1-cy0);
+    g.strokeStyle=C.line;g.lineWidth=1;g.beginPath();for(let e=0;e<=160;e+=40){g.moveTo(cx0,Ye(e));g.lineTo(cx1,Ye(e))}for(let d=0;d<=5;d++){g.moveTo(Xh(d*24),cy0);g.lineTo(Xh(d*24),cy1)}g.stroke();
+    g.fillStyle=C.muted;g.font='12px '+MONO;g.textAlign='right';g.textBaseline='middle';for(let e=0;e<=160;e+=40)g.fillText(e,cx0-6,Ye(e));
+    g.textAlign='center';g.textBaseline='top';for(let d=0;d<=5;d++)g.fillText(d===0?'0 h':'day '+d,Xh(d*24),cy1+6);
+    g.textAlign='left';g.textBaseline='bottom';g.fillText('Wh left',cx0-(narrow?34:46),cy0-8);
+    g.fillStyle=rgba(C.accent,.07);g.fillRect(Xh(96),cy0,Xh(120)-Xh(96),cy1-cy0);g.strokeStyle=C.ink;g.setLineDash([4,3]);g.beginPath();g.moveTo(Xh(96),cy0-6);g.lineTo(Xh(96),cy1);g.stroke();g.setLineDash([]);
+    label(g,'event ends, 96 h',Xh(96),cy0-14,C.ink,'center',12);
+    const n=Math.round(t/DT);
+    cv.forEach((c2,i)=>{const ok=c2.dead===null||c2.dead>96;g.strokeStyle=ok?C.ink:C.accent;g.lineWidth=i===0?2.6:1.8;if(i===2)g.setLineDash([6,3]);if(i===3)g.setLineDash([1.5,3]);
+      g.beginPath();for(let j=0;j<=n;j++){const x=Xh(j*DT),y=Ye(c2.pts[j]);j?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);
+      if(c2.dead!==null&&t>=c2.dead){g.fillStyle=C.accent;g.beginPath();g.arc(Xh(c2.dead),Ye(0),4,0,TAU);g.fill();label(g,'quiet at '+c2.dead.toFixed(0)+' h',Xh(c2.dead),Ye(0)-12-i*14,C.accent,'center',12)}
+      else if(!narrow&&n>0){label(g,S[i].n.split(',')[0]+(i===2?' + sleep':i===3?', −3 dB':''),Xh(Math.min(t,120))+8,Ye(c2.pts[n])+(i===1?-8:i===0?8:0),ok?C.ink:C.accent,'left',12)}});
+    g.strokeStyle=rgba(C.muted,.9);g.lineWidth=1;g.beginPath();g.moveTo(Xh(t),cy0);g.lineTo(Xh(t),cy1);g.stroke();
+    g.font='500 13px '+MONO;g.textAlign='right';g.textBaseline='top';g.fillStyle=C.ink;g.fillText(`t = ${t.toFixed(0)} h · start ${E()} Wh`,cx1-6,cy0+6);
+  }
+  return{render,st};
+})();
+
+/* ---------- scene controller ---------- */
+const scenes=[];
+function makeScene(el,draw){const S={el,draw,cv:$('.stage canvas',el),stage:$('.stage',el),steps:$$('.step',el),rd:$('.rd',el),rail:$('.rail',el),mult:$('.multiples',el),p:-1,travel:1,built:false};
+  S.rail.innerHTML=S.steps.map((s,i)=>`<button type="button" aria-label="Go to step ${i+1}: ${esc(s.dataset.title)}">${i+1}</button>`).join('');
+  $$('button',S.rail).forEach((b,i)=>b.addEventListener('click',()=>jump(S,i)));scenes.push(S);el.scene=S;return S}
+function layout(S){const sh=S.stage.offsetHeight;S.travel=Math.max(1,S.el.offsetHeight-sh);const wide=innerWidth>=900,pl=$('.plate',S.stage),centre=wide?sh*.5:(pl.offsetTop+pl.offsetHeight+sh)/2;
+  S.steps.forEach((st,i)=>{const a=+st.dataset.at,b=i+1<S.steps.length?+S.steps[i+1].dataset.at:1;st.style.top=((a+b)/2*S.travel+centre-st.offsetHeight/2)+'px'})}
+function progress(S){const top=parseFloat(getComputedStyle(S.stage).top)||0;return clamp((top-S.el.getBoundingClientRect().top)/S.travel)}
+function update(S,force){if(root.classList.contains('static'))return;const p=progress(S);if(!force&&Math.abs(p-S.p)<1e-4)return;S.p=p;const[g,W,H]=prep(S.cv);S.draw(g,W,H,p);
+  let a=0;S.steps.forEach((st,i)=>{if(+st.dataset.at<=p+.004)a=i});S.steps.forEach((st,i)=>st.classList.toggle('on',i===a));
+  $$('button',S.rail).forEach((b,i)=>b.setAttribute('aria-current',i===a?'true':'false'));S.rd.innerHTML=`<b>p = ${p.toFixed(2)}</b> · ${esc(S.steps[a].dataset.title)}`}
+function jump(S,i){const st=S.steps[i],at=+(st.dataset.rest||st.dataset.at),top=parseFloat(getComputedStyle(S.stage).top)||0;scrollTo({top:scrollY+S.el.getBoundingClientRect().top-top+at*S.travel+1,behavior:'smooth'})}
+function buildMult(S){if(!S.built){S.mult.innerHTML=S.steps.map(st=>`<figure><canvas role="img" aria-label="${esc(st.dataset.title)}"></canvas><figcaption>${st.innerHTML}</figcaption></figure>`).join('');S.built=true;bindAll(S.mult)}
+  $$('canvas',S.mult).forEach((cv,i)=>{const[g,W,H]=prep(cv);S.draw(g,W,H,+S.steps[i].dataset.rest)});syncToggles()}
+const spk=makeScene($('#sceneSpk'),(g,W,H,p)=>SPK.render(g,W,H,p));
+const sec=makeScene($('#sceneSec'),(g,W,H,p)=>SEC.render(g,W,H,p));
+const fr=makeScene($('#sceneFor'),(g,W,H,p)=>FOR.render(g,W,H,p));
+const pwr=makeScene($('#scenePwr'),(g,W,H,p)=>PWR.render(g,W,H,p));
+const facts={...SEC.facts,...FOR.facts};
+function fillFacts(scope){$$('.fv',scope).forEach(e=>{if(facts[e.dataset.k])e.textContent=facts[e.dataset.k]})}
+function syncToggles(){$$('.tog[data-t=comp]').forEach(b=>{b.setAttribute('aria-pressed',FOR.st.comp?'true':'false');b.textContent=FOR.st.comp?'Delays on':'Delays off'});$$('.tog[data-t=worn]').forEach(b=>b.setAttribute('aria-pressed',PWR.st.worn?'true':'false'))}
+function refresh(S){update(S,true);if(S.built)buildMult(S)}
+function bindAll(scope){fillFacts(scope);$$('.tog',scope).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='comp'){FOR.st.comp=!FOR.st.comp;refresh(fr)}else{PWR.st.worn=!PWR.st.worn;refresh(pwr)}syncToggles()}));
+  $$('canvas',scope).forEach(cv=>{if(!cv.closest('#sceneFor'))return;cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const[g,W,H]=prep(cv);FOR.render(g,W,H,1);if(FOR.hit(e.clientX-r.left,e.clientY-r.top)){FOR.st.comp=true;syncToggles();refresh(fr)}})})}
+fr.cv.addEventListener('click',e=>{if(fr.p<.86)return;const r=fr.cv.getBoundingClientRect();if(FOR.hit(e.clientX-r.left,e.clientY-r.top)){FOR.st.comp=true;syncToggles();refresh(fr)}});
+fillFacts(document);$$('.steps .tog').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='comp'){FOR.st.comp=!FOR.st.comp;refresh(fr)}else{PWR.st.worn=!PWR.st.worn;refresh(pwr)}syncToggles()}));syncToggles();
+function heroes(){$$('#heroStrip canvas').forEach((cv,i)=>{const[g,W,H]=prep(cv);SPK.render(g,W,H,[0,.335,.52,1][i],{labels:false,vertical:true})})}
+const visible=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){visible.add(e.target.scene);update(e.target.scene,true)}else visible.delete(e.target.scene)}));
+scenes.forEach(S=>io.observe(S.el));
+let queued=false;addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;for(const S of visible)update(S)})},{passive:true});
+function all(){heroes();scenes.forEach(S=>{if(root.classList.contains('static'))buildMult(S);else{layout(S);update(S,true)}})}
+let rt=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(all)});ro.observe(document.body);
+const btn=$('#motionBtn');function syncBtn(){const s=root.classList.contains('static');btn.setAttribute('aria-pressed',s?'true':'false');btn.textContent=s?'Show scroll-linked':'Show as still frames'}
+btn.addEventListener('click',()=>{root.classList.toggle('static');syncBtn();all()});
+const mo=new MutationObserver(()=>{readColours();all()});mo.observe(root,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColours();all()})}catch(e){}
+readColours();syncBtn();all();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+}
+</script>
+</body>
+</html>
