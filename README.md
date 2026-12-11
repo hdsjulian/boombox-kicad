@@ -8,6 +8,8 @@ It's made for battery-powered outdoor speakers (a 1S Li-ion pack, for example 16
 
 **[The forest speaker, part by part](https://hdsjulian.github.io/boombox-kicad/)**: an illustrated explainer of the whole speaker this board goes into (exploded view, the sealed box, sync in the forest, four days on battery).
 
+**[The speaker board, part by part](https://hdsjulian.github.io/boombox-kicad/board/)**: the board's real 3D model, with each main component lifted out and explained on its own, a 3D explorer and a searchable table of all 216 parts.
+
 ![3D render, top and underside](B/layout-3d.png)
 
 ## What's on the board
