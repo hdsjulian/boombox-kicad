@@ -6,6 +6,8 @@ It's made for battery-powered outdoor speakers (a 1S Li-ion pack, for example 16
 **Status (December 2026):** the schematic and layout are finished and pass the electrical and design-rule checks
 (ERC 0, DRC 0 errors, fully routed). **No board has been built or tested yet.**
 
+**[The forest speaker, part by part](https://hdsjulian.github.io/boombox-kicad/)**: an illustrated explainer of the whole speaker this board goes into (exploded view, the sealed box, sync in the forest, four days on battery).
+
 ![3D render, top and underside](B/layout-3d.png)
 
 ## What's on the board
