@@ -1866,30 +1866,6 @@
 			)
 		)
 	)
-	(global_label "BTN5"
-		(shape bidirectional)
-		(at 26.67 71.12 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "48979e8c-3b6a-4418-bffa-5ebf8a69fd0b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 26.67 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "LED_STATUS"
 		(shape bidirectional)
 		(at 34.29 137.16 180)
@@ -2071,30 +2047,6 @@
 		(uuid "b3a78528-4e0e-4632-bc10-308597195340")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 135.89 35.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "BTN5"
-		(shape bidirectional)
-		(at 36.83 71.12 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c6d852af-9b2a-4671-9d97-65360f9be754")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 36.83 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2599,114 +2551,6 @@
 		)
 	)
 	(symbol
-		(lib_id "boombox:TS-1187A-B-A-B")
-		(at 31.75 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3125f3eb-7ae3-4512-ab86-500007cb577c")
-		(property "Reference" "SW6"
-			(at 31.75 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "BTN5"
-			(at 31.75 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "boombox:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5"
-			(at 31.75 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 31.75 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 31.75 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TS-1187A-B-A-B"
-			(at 31.75 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C318884"
-			(at 31.75 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3bed8d39-a05f-434b-86b2-6457dee3c199")
-		)
-		(pin "2"
-			(uuid "c69e7839-eee6-42dc-8dc8-9e6950ed3a05")
-		)
-		(pin "3"
-			(uuid "0a65295d-fed2-4646-a8fd-5ccfc826d3ec")
-		)
-		(pin "4"
-			(uuid "26ff2fe1-eaeb-4fab-8579-9d4f4b0d64d0")
-		)
-		(instances
-			(project "B"
-				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/171de531-dc8e-430b-83df-ba1741cc3d94"
-					(reference "SW6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 66.04 137.16 0)
 		(unit 1)
@@ -2983,84 +2827,6 @@
 			(project "B"
 				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/171de531-dc8e-430b-83df-ba1741cc3d94"
 					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 36.83 78.74 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6ae1964e-94d6-4c89-8f97-f5ca709f2ed3")
-		(property "Reference" "#PWR145"
-			(at 36.83 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 41.68 78.74 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 36.83 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 36.83 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 36.83 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "71d7aa82-ac85-48dd-bbe5-fab9272d083a")
-		)
-		(instances
-			(project "B"
-				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/171de531-dc8e-430b-83df-ba1741cc3d94"
-					(reference "#PWR145")
 					(unit 1)
 				)
 			)
@@ -3710,84 +3476,6 @@
 			(project "B"
 				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/171de531-dc8e-430b-83df-ba1741cc3d94"
 					(reference "#PWR140")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 26.67 78.74 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a73b255a-33ca-4fec-a5c5-c27b9d182f06")
-		(property "Reference" "#PWR146"
-			(at 26.67 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 21.82 78.74 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 26.67 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 26.67 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 26.67 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "99775f0f-d31c-4e78-b8ff-78f20ca0fb3b")
-		)
-		(instances
-			(project "B"
-				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/171de531-dc8e-430b-83df-ba1741cc3d94"
-					(reference "#PWR146")
 					(unit 1)
 				)
 			)

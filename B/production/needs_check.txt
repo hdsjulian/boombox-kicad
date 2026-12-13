@@ -14,4 +14,11 @@ Cross-check against the Fabrication Toolkit plugin's older placement file (30 No
 It disagrees on U1 (amp), U2 (DAC), U5 (CH224Q) and U9 (TPS54202): the plugin turns these JLC-library footprints
 by its name-based table (TSSOP/DFN/SOT-23 rules), this file does not, because footprints pulled from JLC's own
 library already match JLC's orientation. Check these four in JLC's preview first (pin 1 dot on the right corner).
-(C9 also differs, but C9 was turned on the board after that file was made.)
+
+Board options to set when ordering (since rev 4):
+  Via covering: "Epoxy Filled & Capped" (via-in-pad). 110 vias sit in or touch soldered pads (drills 0.3 and
+  0.4 mm). Without filling, solder wicks into them. Moving them all out is not possible without a re-layout.
+  U1's 28 thermal holes (0.3 mm) belong to the amp's footprint and are not vias, so they are not filled;
+  the footprint's paste windows already keep solder paste off them.
+  Placement origin: CPL-JLC.csv is measured from the bottom-left corner of the outline's centre line
+  (the files before rev 4 sat 0.05 mm off).

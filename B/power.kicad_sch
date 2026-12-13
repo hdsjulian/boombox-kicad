@@ -6222,7 +6222,7 @@
 		)
 		(uuid "bdd664ca-4054-4c7a-ae5b-3a919a5b7348")
 	)
-	(text "C54/C55 input (C55 at the VIN pin), C56 at VCC, C57 BST-SW, C58-C63 output (TI: 6 x 22 uF; check DC-bias derating at 12 V).\nR43/R44: VOUT = 0.6 V x (1 + 120k/6.2k) = 12.2 V (VREF 0.6 V; JLC Basic pair instead of 274k/14.3k). No FB cap: TI wants 27 pF only if R44 > 15k.\nR45/C65/C66: TI's values for 13 V / 2.3 A, 6 x 22 uF. Checked for 12.2 V with TI Eq. 7-14: crossover 3.8-6.6 kHz, phase margin 43-55 deg (TI's: 41-51).\nL5: 2.2 uH, must saturate above 17.1 A (ILIM max). EN: high > 1.2 V, low < 0.4 V, max 6 V; soft start 3 ms.\nNo output disconnect described by TI: with EN low, VBOOST is about VBAT minus a diode drop (high-side body diode)."
+	(text "C54/C55 input (C55 at the VIN pin), C56 at VCC, C57 BST-SW, C58-C63 output (TI: 6 x 22 uF; check DC-bias derating at 12 V).\nR43/R44: VOUT = 0.6 V x (1 + 100k/5.1k) = 12.36 V (VREF 0.6 V; JLC Basic 0402 pair since rev 4, was 120k/6.2k = 12.2 V). No FB cap: TI wants 27 pF only if R44 > 15k.\nR45/C65/C66: TI's values for 13 V / 2.3 A, 6 x 22 uF (C66 33 pF 0402 Basic since rev 4; TI: 30 pF). Checked for 12.2 V with TI Eq. 7-14: crossover 3.8-6.6 kHz, phase margin 43-55 deg (TI's: 41-51).\nL5: 2.2 uH, must saturate above 17.1 A (ILIM max). EN: high > 1.2 V, low < 0.4 V, max 6 V; soft start 3 ms.\nNo output disconnect described by TI: with EN low, VBOOST is about VBAT minus a diode drop (high-side body diode)."
 		(exclude_from_sim no)
 		(at 12.7 241.3 0)
 		(effects
@@ -8960,7 +8960,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "30p"
+		(property "Value" "33p"
 			(at 83.82 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8971,7 +8971,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 81.28 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -9004,7 +9004,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603CG300J500NT"
+		(property "MPN" "0402CG330J500NT"
 			(at 81.28 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -9015,7 +9015,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1658"
+		(property "LCSC" "C1562"
 			(at 81.28 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -13243,7 +13243,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 335.28 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13254,7 +13254,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 332.74 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -13287,7 +13287,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
+		(property "MPN" "CL10A226MQ8NRNC"
 			(at 332.74 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -13298,7 +13298,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C45783"
+		(property "LCSC" "C59461"
 			(at 332.74 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -14089,7 +14089,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 50V"
+		(property "Value" "4.7u 50V"
 			(at 252.73 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14133,7 +14133,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL31A106KBHNNNE"
+		(property "MPN" "1206B475K500NT"
 			(at 250.19 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -14144,7 +14144,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13585"
+		(property "LCSC" "C29823"
 			(at 250.19 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -14204,7 +14204,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 379.73 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -14237,7 +14237,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1803T5E"
+		(property "MPN" "0402WGF1803TCE"
 			(at 379.73 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -14248,7 +14248,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22827"
+		(property "LCSC" "C25760"
 			(at 379.73 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -15401,7 +15401,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 368.3 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -15434,7 +15434,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1004T5E"
+		(property "MPN" "0402WGF1004TCE"
 			(at 368.3 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -15445,7 +15445,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C26083"
 			(at 368.3 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -17438,7 +17438,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "120k 1%"
+		(property "Value" "100k 1%"
 			(at 17.78 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17449,7 +17449,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 15.24 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -17482,7 +17482,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1203T5E"
+		(property "MPN" "0402WGF1003TCE"
 			(at 15.24 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -17493,7 +17493,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25808"
+		(property "LCSC" "C25741"
 			(at 15.24 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -18590,7 +18590,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 6.3V"
 			(at 346.71 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18601,7 +18601,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 344.17 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -18634,7 +18634,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A226MAQNNNE"
+		(property "MPN" "CL10A226MQ8NRNC"
 			(at 344.17 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -18645,7 +18645,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C45783"
+		(property "LCSC" "C59461"
 			(at 344.17 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -20254,7 +20254,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "6.2k 1%"
+		(property "Value" "5.1k 1%"
 			(at 30.48 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20265,7 +20265,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 27.94 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -20298,7 +20298,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF6201T5E"
+		(property "MPN" "0402WGF5101TCE"
 			(at 27.94 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -20309,7 +20309,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4260"
+		(property "LCSC" "C25905"
 			(at 27.94 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -25704,5 +25704,440 @@
 			(justify right bottom)
 		)
 		(uuid "a76d6752-04d5-45cd-9c03-e6d90ce92147")
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 63.5 246.38 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "24589832-3e45-45bc-83ab-4cbb22c629db")
+		(property "Reference" "#PWR273"
+			(at 63.5 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VSYS"
+			(at 63.5 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 63.5 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6f4446fc-4df5-41be-98d4-7f7ffe9c082f")
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/7d56a12b-4352-41f9-ba5f-ff20ad2553b4"
+					(reference "#PWR273")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 63.5 250.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6a6aac7c-8a13-47c4-9482-4fa795be06e6")
+		(property "Reference" "R74"
+			(at 66.04 248.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 66.04 251.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 63.5 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 63.5 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1003TCE"
+			(at 63.5 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 63.5 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3409c34e-f500-4c6f-bd4d-4423b27ad5f9")
+		)
+		(pin "2"
+			(uuid "d1f277e8-6954-49ec-9178-f671a21d42ce")
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/7d56a12b-4352-41f9-ba5f-ff20ad2553b4"
+					(reference "R74")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 63.5 261.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f82ddbdf-3480-4499-94a5-c4aa4227c20e")
+		(property "Reference" "R75"
+			(at 66.04 260.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "15k"
+			(at 66.04 262.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 63.5 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 63.5 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF1502TCE"
+			(at 63.5 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25756"
+			(at 63.5 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8ca9a6cd-c20e-4cd7-a332-545c0aa5a712")
+		)
+		(pin "2"
+			(uuid "ff59a962-4c6f-42d3-a343-feb2cfb6af12")
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/7d56a12b-4352-41f9-ba5f-ff20ad2553b4"
+					(reference "R75")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 63.5 265.43 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3b3e4138-9137-4ee1-a1f6-ab3e8d786bc6")
+		(property "Reference" "#PWR274"
+			(at 63.5 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 63.5 269.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 63.5 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6a5dd148-97e5-4713-a047-799c24180cfa")
+		)
+		(instances
+			(project "B"
+				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/7d56a12b-4352-41f9-ba5f-ff20ad2553b4"
+					(reference "#PWR274")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "VSYS_SENSE"
+		(shape output)
+		(at 71.12 256.54 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "84a68ff8-ec2f-4dc6-aa4f-056a59173812")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 71.12 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 63.5 254.0) (xy 63.5 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4285dfa3-5ffb-4e31-a4bf-42ffea2c8a19")
+	)
+	(wire
+		(pts
+			(xy 63.5 256.54) (xy 63.5 257.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "569d2e68-1ed4-494c-9b29-8ce0711353aa")
+	)
+	(wire
+		(pts
+			(xy 63.5 256.54) (xy 71.12 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea676055-0cee-46af-86dc-cf66e5d84b7b")
+	)
+	(junction
+		(at 63.5 256.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b7bedd1b-8212-453e-b0e3-3821c35358b4")
+	)
+	(text "Amp rail sense (rev 4, hardware review): VSYS / 7.67 to IO7 (ADC1).\n15 V reads 1.96 V, 19.9 V reads 2.6 V. Shows a tripped eFuse U12\nand the real amp supply. Replaces button SW6 (BTN5)."
+		(exclude_from_sim no)
+		(at 76.2 248.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3ec77c1-fb28-4173-8317-af2698aa1631")
 	)
 )

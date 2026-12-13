@@ -1962,7 +1962,7 @@
 		)
 		(uuid "1d828cb7-8a2d-4859-8a57-2569a7229c49")
 	)
-	(text "GPIO map (IO35-37 = octal PSRAM; IO1 NTC_BOARD, IO8 NTC_PACK (both ADC1); no spare GPIO left)\nIO0  BOOT / BTN1        IO2  VBAT_SENSE (ADC1)\nIO3  SD_CD              IO4-7  BTN2-BTN5         IO15 MODE_SW\nIO9-14  SD D2,D3,CMD,CLK,D0,D1 (SDMMC 4-bit)    IO21 AMP_SHDN\nIO38 I2S_DOUT  IO39 I2S_LRCK  IO40 I2S_BCK  IO41 I2S_MCLK  IO42 MIC_SD\nIO45 DAC_XSMT (strap: must be low at reset; DAC side has a 100k pull-down)\nIO46 LED_STATUS (strap, don't-care for SPI boot)   IO47/48 I2C SDA/SCL\nIO16 AUDIO_SEL IO17 BOOST_ON   IO18 PD_PG (USB-C PD, active low)\nIO19/20 USB D-/D+   IO43/44 UART0 TX/RX (J5)"
+	(text "GPIO map (IO35-37 = octal PSRAM; IO1 NTC_BOARD, IO8 NTC_PACK (both ADC1); no spare GPIO left)\nIO0  BOOT / BTN1        IO2  VBAT_SENSE (ADC1)\nIO3  SD_CD              IO4-6  BTN2-BTN4   IO7 VSYS_SENSE (ADC1, amp rail / 7.67)         IO15 MODE_SW\nIO9-14  SD D2,D3,CMD,CLK,D0,D1 (SDMMC 4-bit)    IO21 AMP_SHDN (high = amp off)\nIO38 I2S_DOUT  IO39 I2S_LRCK  IO40 I2S_BCK  IO41 I2S_MCLK (unused while JP1 grounds the DAC's SCK)  IO42 MIC_SD\nIO45 DAC_XSMT (strap: must be low at reset; DAC side has a 100k pull-down)\nIO46 LED_STATUS (strap, don't-care for SPI boot)   IO47/48 I2C SDA/SCL\nIO16 AUDIO_SEL IO17 BOOST_ON   IO18 PD_PG (USB-C PD, active low)\nIO19/20 USB D-/D+   IO43/44 UART0 TX/RX (J5)"
 		(exclude_from_sim no)
 		(at 241.3 38.1 0)
 		(effects
@@ -3291,7 +3291,7 @@
 			)
 		)
 	)
-	(global_label "BTN5"
+	(global_label "VSYS_SENSE"
 		(shape bidirectional)
 		(at 166.37 118.11 180)
 		(fields_autoplaced yes)

@@ -20,6 +20,7 @@ Status 2026-11-30 (afternoon): all parts are placed and routed; design-review fi
 ## Antenna
 - The ESP32-S3-WROOM-1 module sits at the top edge, x 11.0–30.0. Its antenna sticks out 6.4 mm past the board edge (y −6.4 to 0).
 - Keep metal away from the antenna: no screws, brackets or battery cells directly below or beside it. Ideally ≥ 10–15 mm, more is better; the plastic pipe itself is fine.
+- H1 (3.6, 3.6) is the hole closest to the antenna: use a nylon screw and standoff there (metal is fine at H2–H4).
 
 ## Connectors (all on the top side)
 | Ref | What | Position (x, y box) | Mates from | Notes |

@@ -13,16 +13,16 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
 ### Power path
 - **Battery input and switch:** pack → XT30 connector J10 → battery switch Q3 (P-MOSFET HSBA90P02) → VBAT.
   - Q3 is switched by an outside panel switch on pads J13. Switch open = battery disconnected, about 1 µA leakage, so the sealed box can be transported switched off.
-- **Boost (U7, TPS61288):** VBAT (3–4.2 V) → 12.2 V "VBOOST". Boost coil L5, 1000 µF bulk cap C53 on the battery side.
+- **Boost (U7, TPS61288):** VBAT (3–4.2 V) → 12.36 V "VBOOST" (R43/R44 100 kΩ / 5.1 kΩ since rev 4; was 120k/6.2k = 12.2 V). Boost coil L5, 1000 µF bulk cap C53 on the battery side.
   - The boost is off by default. The ESP32 switches it on with IO17 (BOOST_ON, high = on). R39 pulls BOOST_EN low; R42 1 kΩ connects IO17 to BOOST_EN. (Changed 2026-12-01; before, IO17 switched it off through transistor Q2, which is gone.)
 - **USB-C (J8 on the board, or J9 pads for a port mounted in the chassis):**
   - 5 A fuse F1, TVS diode D4 (SMAJ16A, 16 V stand-off, since 2026-12-01), then "VBUS_F".
-  - PD trigger U5 (CH224Q) asks the charger for 15 V by default. **Firmware must not request 20 V:** since 2026-12-01 the eFuse U12 cuts off above about 19.2 V (USB is capped at 15 V; 20 V would not be louder anyway because of the amp's power limit).
+  - PD trigger U5 (CH224Q) asks the charger for 15 V by default. **Firmware must not request 20 V:** since 2026-12-01 the eFuse U12 cuts off above about 19.2 V nominal, but its threshold can sit anywhere from 18.6 to 19.9 V, so a low-side 20 V supply might pass (USB is capped at 15 V; 20 V would not be louder anyway because of the amp's power limit).
 - **VSYS:** VBOOST (through SS54 diode D5) and VBUS_F (through eFuse U12) are combined into VSYS (about 12–15 V). VSYS feeds the amp.
   - **USB eFuse U12 (TPS259474L, added 2026-11-30, replaces diode D6):** soft start, so the charger sees about 1 A charging the 440 µF amp caps instead of a hard short (the review's critical point).
     - It switches on only above about 6.8 V input: EN/UVLO divider R67 47 kΩ (from VBUS) / R73 10 kΩ, off again below 6.2 V. USB starts at 5 V, so U12 stays off until the PD trigger has negotiated 9–15 V. No PD contract = no USB power into VSYS.
     - This replaced a first version that gated EN with the CH224Q's PG signal through a transistor (Q4). Same behaviour, two parts fewer, and no long control trace through the crowded battery area.
-    - Settings: soft start C84 1 nF (about 2 V/ms, about 1 A into 440 µF); current limit R70 1 kΩ = 3.3 A; overload timer C85 10 nF ≈ 8 ms; over-voltage cut-off R68/R69 15k/1k ≈ 19.2 V (since 2026-12-01; was 24.7 V). 15 V plus tolerance passes, 20 V is refused.
+    - Settings: soft start C84 1 nF (about 2 V/ms, about 1 A into 440 µF); current limit R70 1 kΩ = 3.3 A; overload timer C85 10 nF ≈ 8 ms; over-voltage cut-off R68/R69 15k/1k ≈ 19.2 V nominal, 18.6–19.9 V with tolerances (since 2026-12-01; was 24.7 V). 15 V plus tolerance passes; 20 V is usually refused but not guaranteed, so the firmware rule (never request 20 V) is the real protection.
     - True reverse blocking: VSYS from the boost can't feed back into USB. On a fault it latches off; unplug and replug USB to reset.
 - **Battery switch soft turn-on (2026-11-30):** Q3's gate network is now R55 10 kΩ / R56 1.5 kΩ with C89 220 nF gate-drain. Q3 ramps in about 1 ms (about 6 A into C53 instead of a hard short) and turns off in about 5 ms. Panel switch current is now about 0.4 mA.
 - **Boost start:** since 2026-12-01 the boost starts only when the firmware sets BOOST_ON, long after the switch-on surge has settled. C90 220 nF on BOOST_EN (with R42 1 kΩ) just smooths the edge. C91 (10 µF 50 V) is an extra ceramic at the boost input, next to C53.
@@ -59,7 +59,7 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
 ### Other
 - microSD J6 (TF-01A, push-push), 4-bit SDMMC.
 - UI:
-  - Tact switches: SW1 = reset, SW2 = boot / button 1, SW3–SW6 = spare buttons with no function yet.
+  - Tact switches: SW1 = reset, SW2 = boot / button 1, SW3–SW5 = spare buttons with no function yet. SW6 was removed in rev 4; its pin IO7 now reads the amp rail.
   - SW7 = slide switch read by the ESP32 (IO15). Its meaning is not decided.
   - Status LED D1 on top.
 - Shield headers (not fitted): J4 (power + analog) and J12 (digital, I2S + I2C), 1×7 each, on opposite board edges. Keying is still open (see section 6).
@@ -73,13 +73,13 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
 ### ESP32 pin map (from the MCU sheet)
 - IO0: BOOT / BTN1. IO1: NTC_BOARD (ADC, new). IO2: VBAT_SENSE (ADC). IO3: SD_CD.
 - IO8: NTC_PACK (ADC, new).
-- IO4–7: BTN2–5.
+- IO4–6: BTN2–4. IO7: VSYS_SENSE (ADC1, amp rail through R74 100 kΩ / R75 15 kΩ, since rev 4).
 - IO9–14: SD card.
 - IO15: MODE_SW.
 - IO16: AUDIO_SEL (new). IO17: BOOST_ON (high = boost on, default off). IO18: PD_PG.
 - IO19/20: USB.
-- IO21: AMP_SHDN.
-- IO38–41: I2S DOUT / LRCK / BCK / MCLK. IO42: MIC_SD.
+- IO21: AMP_SHDN (high = amp off).
+- IO38–41: I2S DOUT / LRCK / BCK / MCLK. MCLK (IO41) is unused while JP1 grounds the DAC's SCK pin; the DAC then makes its clock from BCK. IO42: MIC_SD.
 - IO43/44: UART0.
 - IO45: DAC_XSMT. It's a strapping pin and must be low at reset; it has a 100 kΩ pull-down.
 - IO46: LED.
@@ -92,7 +92,8 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
 - DAC_XSMT high un-mutes the DAC.
 - AMP_SHDN, BOOST_ON and PD_PG are as listed above.
 - BOOST_ON: drive IO17 high to play on battery. While the ESP32 boots, sleeps with IO17 floating, or is held in reset, the boost stays off.
-- Never ask the CH224Q (I2C 0x22/0x23) for 20 V: the eFuse cuts off above about 19.2 V. 9 V, 12 V and 15 V are fine.
+- Never ask the CH224Q (I2C 0x22/0x23) for 20 V. The eFuse cut-off (18.6–19.9 V) is not a guaranteed block for 20 V, so this rule is the real protection. 9 V, 12 V and 15 V are fine.
+- VSYS_SENSE on IO7 (since rev 4): VSYS = reading × 7.67 (R74 100 kΩ / R75 15 kΩ, about 1.96 V at 15 V). On USB, near 0 V means the eFuse has tripped (replug USB); on battery it shows the boost output. Also useful for limiting the volume by the supply.
 - USB power reaches VSYS only once the PD contract has raised VBUS above about 6.8 V (PD_PG low tells the firmware the same). If the eFuse latches off (short, overload over 3.3 A for about 8 ms), replug USB.
 - Battery: VBAT_SENSE on IO2, ×0.6 divider (VBAT = reading / 0.6). Map to % with a Li-ion table; average over a few seconds or sample when the music is quiet.
 - Temperature: NTC_BOARD and NTC_PACK are 10 kΩ NTC over 10 kΩ pull-ups to 3.3 V (both on ADC1, usable with WiFi). Suggested: turn the volume down above about 50 °C pack / 70 °C board, and stop above 60 / 85 °C. These numbers are a starting point, to be tuned.
@@ -163,6 +164,17 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
   - All loose trace ends removed or trimmed.
   - Silkscreen: 0.8 mm reference labels (0.15 mm line) next to 51 parts, kept off the large part bodies where there is room. Resistors and capacitors have no silk labels (the board is too dense); every part is named in the assembly drawings. The XT30 "+"/"−" and C53's "+" were moved next to their pads (the XT30 "−" used to sit off the board edge).
   - Production files made (see section 5).
+- 2026-12-12: **rev 4**, after an outside hardware review (`hardware-review.md`, untracked). Confirmed and fixed:
+  - **U8 (3.3 V buck-boost) output:** C80 now sits right at U8's VOUT pins on a small copper strap, C81 next to U8 with its ground going straight into U8's exposed pad, and the feedback divider R53/R54 at the FB pin. Before, U8's output ran 14.6 mm of thin track to its first via and its caps only met it through the inner layer. To make room: R53/R54 and R43/R44 are now 0402, C80/C81 22 µF 6.3 V 0603 (C59461, Basic), C66 33 pF 0402 (C1562, Basic).
+  - **Boost feedback:** R43/R44 100 kΩ / 5.1 kΩ (C25741 / C25905, both Basic) at U7's FB pin: 12.36 V (was 120k/6.2k, 12.2 V).
+  - **Speaker outputs:** SPK_L_P was a 78 mm detour at 0.15–0.25 mm (about 0.22 Ω); now a direct 0.8 mm route. SPK_R_N's 0.15 mm neck between C39's pads is gone, also 0.8 mm. All four legs are now 20–27 mΩ.
+  - **USB input capacitance:** C71 10 µF → 4.7 µF 50 V (C29823, Basic). The USB-C limit is 10 µF; the input now has about 6 µF nominal.
+  - **Amp rail visible to firmware:** VSYS divider R74 100 kΩ / R75 15 kΩ (Basic) on IO7 (ADC1). SW6 removed to free the pin. This shows a tripped eFuse and the real amp-rail voltage. (The first idea was U12's power-good output, but that needs its own threshold parts.)
+  - **Via-in-pad:** 110 vias sit in or touch soldered pads. 63 of them could be moved out, 38 could not without a re-layout, so filled vias must be ordered anyway; with filling, the moves gained nothing and lengthened some ground paths, so they were not kept. Order with "Epoxy Filled & Capped" (README, needs_check.txt).
+  - **Small fixes:** J6's hairline ground neck replaced by a direct 0.5 mm link; CPL origin moved to the outline's centre line (the files sat 0.05 mm off); stray MPN/LCSC silk text from swapped footprints hidden.
+  - **Docs:** 20 V wording, J8/J9 either/or, the board relies on the pack's own protection, nylon screw at H1, firmware notes for IO7/IO21/IO41.
+  - Picture: `B/layout-rev4.png` (U8 corner and the two rerouted speaker lines, underside). The other layout pictures still show rev 3.
+  - Not changed, with reasons in the review answer: SD and USB trace-length matching (a few mm = tens of ps against 25–80 ns clocks), the "stereo power" numbers (operating limits, not defects; firmware caps the volume by the PD contract).
 ## 5. PCB status
 - **Board:** 65 × 65 × 1.6 mm, 4 layers.
   - Top: parts and traces.
@@ -177,6 +189,7 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
   - The amp U1 sits under the amp coils, rotated so each output reaches its coil within a few mm. That needed a footprint variant without the copper copy on the top side.
   - The boost U7 sits under its coil L5. Q3 sits between the XT30 and L5.
   - An earlier ICs-only draft had U9 only 0.8 mm from U1; the user spotted it. Every chip now has room for its own parts.
+- **Rev 4 (2026-12-12):** see the decisions log. ERC 0; DRC 0 errors, 0 unconnected, 0 schematic mismatches, 33 warnings (the same known ones as before, minus J6's ground neck). 201 placed parts: 24 top, 177 underside.
 - **Routing (finished 2026-12-01, installed in `B/B.kicad_pcb`; old board backed up):**
   - Fully routed: 0 unconnected, 0 schematic mismatches, 0 design-rule errors. ERC: 0.
   - Warnings left, all known and harmless: U1's thermal vias under the amp coils (intended), U4's antenna outline past the board edge (the module overhangs on purpose), a few part outlines that touch their own pads (JLC clips silk off pads), one narrow ground spoke at the microSD, U12's pin-1 dot touching R69's outline, and an old library-copy note for J6.
@@ -219,9 +232,9 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
   - The left half of inner layer 2 ("VBAT plane") is mostly signal traces now; VBAT current runs on the underside and top copper, which is what carries it anyway.
   - Hand-drawn, locked copper (the autorouter can't cut it): battery corridor XT30 → Q3, VBUS_F fuse → TVS → U12, U12 → VSYS vias, the U12 EN line, C89's VBAT link.
   - Pictures (refreshed 2026-12-01 from the final board): `B/layout-3d.png` (top | underside), `B/layout-copper.png`, `B/layout-inner2-power.png`, `B/placement-overview.png`, `B/layout-review-fixes.png` (eFuse/battery corner, DAC + input switch). `layout-amp-area.png` and `layout-boost-area.png` are older close-ups from before the review fixes.
-- **Production files (2026-12-01), in `B/production/`:**
+- **Production files (regenerated 2026-12-12 for rev 4), in `B/production/`:**
   - `B-gerbers-JLC.zip`: Gerbers for all 4 copper layers, mask, paste, silkscreen, outline, plus PTH/NPTH drill files. Upload this to JLC.
-  - `BOM-JLC.csv` (75 lines, one per LCSC part, so JLC doesn't flag "multiple lines matched to the same part") and `CPL-JLC.csv` (200 placed parts: 25 top, 175 underside) for JLC assembly. DNP parts (the pin headers, C46/C52, R5, R48/R49) and JP1 are left out.
+  - `BOM-JLC.csv` (77 lines, one per LCSC part, so JLC doesn't flag "multiple lines matched to the same part") and `CPL-JLC.csv` (201 placed parts: 24 top, 177 underside, measured from the outline's centre line) for JLC assembly. DNP parts (the pin headers, C46/C52, R5, R48/R49) and JP1 are left out.
   - `assembly-top.pdf` / `assembly-bottom.pdf`: every part's name on the fab layer, for finding parts during bring-up (underside drawn mirrored, as seen from below).
   - `needs_check.txt`: parts whose rotation must be checked in JLC's placement preview (J8, J1/J2, J7, D1, D5, Q1, and U1/U2/U5/U9), and the through-hole parts.
   - Use these two files rather than the Fabrication Toolkit's `bom.csv` / `positions.csv`: the toolkit splits one part over several lines when the value text differs (22 lines left unconfirmed at JLC, order quantity 0), and it turns U1/U2/U5/U9 by its name table.
@@ -229,11 +242,12 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
   - Older Fabrication Toolkit output from 30 Nov (before the review fixes) moved to `production/old-fabrication-toolkit-2026-11-30/`. Don't upload those.
 - **Ordering notes:**
   - Parts sit on both sides, so this is a double-sided assembly order at JLC (costs more than one side).
+  - Set **Via covering: Epoxy Filled & Capped** (via-in-pad, see rev 4). U1's 28 thermal holes are part of its footprint, not vias; they stay open, and the footprint's paste windows keep solder off them.
   - Through-hole parts J1, J2 (JST VH), J7 (JST PH) and J10 (XT30) have LCSC numbers. Either order them with JLC's through-hole assembly or remove them from the BOM and solder them by hand.
   - In JLC's placement preview, check the rotation of every part listed in `needs_check.txt`. The file's rotations match the Fabrication Toolkit's for 171 of 176 parts; the 4 ICs where they differ are JLC-library footprints, which should need no correction.
 - Optional: give U8/U9's switch nodes the same by-eye check (smaller currents, about 1–2 A).
 - Shield keying: two equal 1×7 rows also fit a shield turned 180°. Suggestion: make J12 a 1×8, or use an asymmetric standoff.
-- SW3–SW6 have no function yet. Removing them would free about 230 mm² of top space.
+- SW3–SW5 have no function yet (SW6 removed in rev 4).
 - SW7's meaning isn't decided. One option: firmware uses it for DAC vs external input.
 - Panel LED, reset and pack NTC: pads exist, and the user decides later whether to fit them.
 - Firmware to-do from the review fixes: drive BOOST_ON (IO17) high to play on battery; never request 20 V; temperature limits (NTC_BOARD on IO1, NTC_PACK on IO8); battery % from VBAT_SENSE (IO2); USB only powers the amp after a PD contract.
@@ -248,4 +262,5 @@ Related file: `chassis-brief.md` (in the same folder) is the brief for the chass
 - Backups (scratch folder): before LCSC, notes, relay removal, shield split, C64 removal, TPA3118, PCB, two-sided, cap removal, L/D removal, J7/J8 move, battery switch, layout, switch, U9 input, routing, amp fix, power fix, review fixes ("backup-before-feedback": the board and sheets as they were before this afternoon's changes).
 - Review-fix scripts (scratch folder): `gen/patch_feedback.py` (schematic), `pcbtools/add_feedback.py` (parts onto the routed board), `pcbtools/vbus_fix.py` (VBUS copper), `pcbtools/protect.py` (battery-corridor keep-out while routing).
 - Final-board scripts (scratch folder): `gen/patch_rev3.py` (15 V cap + boost off), `pcbtools/trim_dangling.py` (loose trace ends), `pcbtools/silk_pass.py` (silkscreen labels), `pcbtools/make_jlc.py` (JLC BOM + placement file). Backups `backup-before-rev3` and `backup-before-final` hold the sheets and board from before these steps.
+- Rev 4 scripts (scratch folder): `tools/` (u8_rework2.py, astar.py router, vipmove.py via mover, legs.py speaker-leg resistance, make_jlc2.py BOM + placement). Backup `backup-before-rev4` holds the sheets and board from before rev 4; git has them too.
 - GitHub (public, since 2026-12-01): https://github.com/hdsjulian/boombox-kicad. Local folder `Boombox_Kicad/` is the git working copy; `.gitignore` leaves out KiCad backups, local settings and the old production files.
