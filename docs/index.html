@@ -107,7 +107,7 @@ footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
   <div class="col">
     <h1>The forest speaker, part by part</h1>
     <p class="lead">Thirty to fifty identical speakers hang from branches for about four days. Each one is an uncut grey drain pipe with a driver firing down onto a printed cone, 16 cells in parallel and one ESP32 board. This page takes one apart, looks inside the sealed box, puts six of them in a forest and runs the battery for four days.</p>
-    <div class="facts"><div><b>328 mm</b>baffle to lid top</div><div><b>≈1.9 L</b>sealed air (est.)</div><div><b>16 × 18650</b>1S, ≈170 Wh</div><div><b>65 × 65 mm</b>4-layer board</div></div>
+    <div class="facts"><div><b>328 mm</b>baffle to lid top</div><div><b>≈1.9 L</b>sealed air (est.)</div><div><b>16 × 18650</b>1S, ≈170 Wh</div><div><b>Ø98 mm</b>round PCB study</div></div>
   </div>
 </header>
 <div class="strip wide" id="heroStrip">
@@ -132,7 +132,7 @@ footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
   <div class="steps">
     <div class="step" data-at="0" data-rest="0.03" data-title="Assembled"><span class="k">Step 1 of 8</span><h4>Hanging from a branch</h4><p>One grey pipe, 328 mm from baffle face to lid top, plus a 32 mm handle for the strap. The driver fires down onto a cone that hangs 95 mm below the baffle.</p></div>
     <div class="step" data-at="0.06" data-rest="0.155" data-title="On its side"><span class="k">Step 2 of 8</span><h4>Lay it down first</h4><p>The view turns before anything moves, so every part can leave along one axis across the screen. The lid end now points to the upper right, the baffle end to the lower left.</p></div>
-    <div class="step" data-at="0.17" data-rest="0.34" data-title="Lid and board"><span class="k">Step 3 of 8</span><h4>Lid, then board</h4><p>The printed lid seals in the socket's own rubber seal, like a pipe end would. The board hangs 12 mm under it on standoffs, so it comes out with the lid. Then the lid lifts off the board. The leads need slack, and the driver lead needs a plug.</p></div>
+    <div class="step" data-at="0.17" data-rest="0.34" data-title="Lid and board"><span class="k">Step 3 of 8</span><h4>Lid, then board</h4><p>The printed lid seals in the socket's own rubber seal, like a pipe end would. Four standoffs carry the <a href="round/">round board</a> under the lid. The components face the cells. Leave slack in the driver leads so the lid can lift far enough to unplug them and reach the vertical USB-C socket.</p></div>
     <div class="step" data-at="0.35" data-rest="0.52" data-title="Cell holder"><span class="k">Step 4 of 8</span><h4>Cells out by the knob</h4><p>The holder hangs from the socket step and lifts out by its knob. The caps carry the two round holder PCBs with a fuse per cell. The 16 cells go in positive end up, 5 inside and 11 around.</p></div>
     <div class="step" data-at="0.53" data-rest="0.62" data-title="Reflector"><span class="k">Step 5 of 8</span><h4>The other end: reflector first</h4><p>The 45° cone and its three struts bolt to the baffle rim, so they come off before anything else at this end. The rim radius is 60 mm, and the tip sits 30 mm below the driver.</p></div>
     <div class="step" data-at="0.63" data-rest="0.80" data-title="Baffle and driver"><span class="k">Step 6 of 8</span><h4>Baffle with driver, then driver</h4><p>The baffle leaves the plain end with the driver still on it, then the driver leaves the baffle. The baffle is held by sealant plus three screws through the pipe wall. The driver seals on foam tape, so it stays removable.</p></div>
@@ -149,7 +149,7 @@ footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
     <tbody>
       <tr><td>Pipe</td><td>HT DN110 × 250 polypropylene, uncut</td><td>None; socket up</td><td>Bought, €2.49 from 10</td></tr>
       <tr><td>Lid + handle</td><td>ASA, printed</td><td>Socket rubber seal; IP67 button, M12 vent, M5 bleed screw</td><td>Drafted, replaces the bought plug</td></tr>
-      <tr><td>Board</td><td>ESP32-S3, 4 layers, JLC assembly</td><td>4 × M3 standoffs under the lid</td><td>Ready to order, untested</td></tr>
+      <tr><td><a href="round/">Round board</a></td><td>ESP32-S3, four layers, 194 parts on one face</td><td>4 × M3 standoffs under the lid</td><td>Unrouted placement study</td></tr>
       <tr><td>Cell holder</td><td>PETG body, 2 caps, cover, knob</td><td>Hangs on the socket step; M5 knob bolt + 3 × M3</td><td>Drafted; holder PCBs not drawn yet</td></tr>
       <tr><td>Cells</td><td>16 × 18650, 1S16P</td><td>Push-in, leaf springs, fuse per cell</td><td>Owned (800), capacity unknown</td></tr>
       <tr><td>Reflector + 3 struts</td><td>ASA, 45°, 60° or trumpet variant</td><td>M3 into baffle-rim facets</td><td>Drafted</td></tr>
@@ -177,7 +177,7 @@ footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
     <div class="step" data-at="0.43" data-rest="0.47" data-title="Lid home"><span class="k">Step 3 of 6</span><h4>The cone is pushed out</h4><p>Fully home, the lid has trapped <span class="fv" data-k="dv"></span>. In a linear model that pushes the cone <span class="fv" data-k="x"></span> outward, <span class="fv" data-k="xr"></span> its excursion limit. A real suspension hits its stops first, at more strain than anyone wants 50 times over.</p></div>
     <div class="step" data-at="0.50" data-rest="0.60" data-title="Bleed screw"><span class="k">Step 4 of 6</span><h4>The bleed screw</h4><p>The fix in the CAD draft: take out the M5 bleed screw before fitting or pulling the lid, then put it back with its O-ring. The pressure falls to zero and the cone comes home.</p></div>
     <div class="step" data-at="0.62" data-rest="0.80" data-title="Sun"><span class="k">Step 5 of 6</span><h4>Scroll is the air temperature</h4><p>In a fully airtight box, 10 °C of sun pushes the cone about <span class="fv" data-k="xt"></span> off centre (grey ghost). The M12 membrane vent lets the air equalise slowly, so the cone stays centred. At audio frequencies the box still acts sealed.</p></div>
-    <div class="step" data-at="0.82" data-rest="1" data-title="Antenna"><span class="k">Step 6 of 6</span><h4>Board and antenna</h4><p>Under the lid, the ESP32 antenna sits about 45 mm above the cell tops instead of a few millimetres. That solves conflict 4 in the master status. The board clears the holder knob by only 2.9 mm, so measure the socket depth before printing.</p></div>
+    <div class="step" data-at="0.82" data-rest="1" data-title="Antenna"><span class="k">Step 6 of 6</span><h4>Board and antenna</h4><p>The flat edge lets the ESP32 antenna extend beyond the board. In this section the red button body overlaps the wider PCB. Check the lid hardware, cable bends and holder knob against the new layout before printing.</p></div>
   </div>
   <div class="multiples"></div>
 </div>
@@ -240,8 +240,8 @@ footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
     <li><b>Measure before printing.</b> Pipe and socket bore, socket depth, where the seal grips, driver frame and depth, cell length and cap height, spring height. All are flagged in <code>config.scad</code>.</li>
     <li><b>Driver.</b> A/B between FaitalPRO 4FE35 and 4FE42. The baffle fits the Faital frame only.</li>
     <li><b>Outside temperature: decided.</b> Take it from a phone weather app and send one value to all speakers a few times a day. A 5 °C error moves arrival times over 20 m by about 0.5 ms, far under the 10 ms that sounds tight. No extra sensor; the board and pack NTCs only protect against heat.</li>
-    <li><b>Cost.</b> Get JLC quotes for 5 and 50 four-layer, two-sided boards before committing.</li>
-    <li><b>Charging.</b> Cells are charged loose and screened in 12-slot chargers. An in-place charger add-on is parked.</li>
+    <li><b>Cost.</b> Compare quotes for 5 and 50 round boards with all components on one face against the original two-sided square board.</li>
+    <li><b>Charging.</b> Use the external chargers for faster turnaround. The <a href="round/#power">5 V USB-C design</a> adds supervised top-ups. The battery still powers the amplifier, so loud playback can drain the pack even with USB connected.</li>
   </ol>
   <p>Sources: <code>claude/master-status.md</code>, <code>synopses/chassis-synopsis-2026-11-16.md</code> and <code>cad/</code> in the Boomboxes project, and <code>pcb-state.md</code> in the KiCad repo.</p>
 </section>
@@ -276,7 +276,14 @@ const SPK=(()=>{
     {id:'holder',name:'Cell holder',prims:[F(185.9,191.1,48.8,48.8,'petg2',{inner:1}),F(191.1,257,48.8,48.8,'petg',{inner:1}),F(257,260,52,52,'petg',{inner:1})],lab:[.43,-1,225,48.8]},
     {id:'cells',name:'16 × 18650, all parallel',prims:cellPos.flatMap(([x,y])=>[F(195.6,260.8,9.3,9.3,'cell',{x,y,inner:1,cell:1}),F(260.8,261.8,4,4,'cap',{x,y,inner:1,cell:1})]),lab:[.51,1,228,47.3]},
     {id:'top',name:'Caps, holder PCB, knob',prims:[F(260,263.9,48.8,48.8,'petg2',{inner:1}),F(263.9,266.5,46,46,'petg',{inner:1}),F(266.5,278.5,12,12,'asa',{inner:1})],lab:[.51,-1,265,48.8]},
-    {id:'board',name:'Board, 65 × 65 mm',prims:[B(-28.5,20.5,-27.7,21.3,281.4,306.4,'comp',{inner:1}),B(-36.5,28.5,-35.7,29.3,306.4,308,'pcb',{inner:1}),B(-25.5,-6.5,29.3,35.7,306.4,308,'ant',{inner:1})],lab:[.33,1,300,36.5]},
+    {id:'board',name:'Round PCB, Ø98 mm',prims:[
+      B(-39,-28,-17,-11,281.4,306.4,'comp',{inner:1}),
+      B(-13,6,-44,-35,289.4,306.4,'comp',{inner:1}),
+      B(-24,-10,-19,-3,299.4,306.4,'comp',{inner:1}),
+      B(4,32,-30,-16,299.4,306.4,'comp',{inner:1}),
+      B(-21.5,-2.5,9,35.5,303.1,306.4,'comp',{inner:1}),
+      F(306.4,308,49,49,'pcb',{inner:1}),
+      B(-21.5,-2.5,35.5,41.9,303.1,306.4,'ant',{inner:1})],lab:[.33,1,307,49]},
     {id:'lid',name:'Lid: button, vent, bleed screw',prims:[F(285,320,55,55,'asa',{hol:52.4,inner:1}),F(308,320,65.7,65.7,'asa',{hol:63.3,pri:.5}),F(320,328,65.7,65.7,'asa'),F(328,336,9,9,'red',{x:40}),F(328,332,7,7,'mag',{x:-20,y:-25}),F(328,331,4.5,4.5,'cap',{x:-20,y:25}),B(-40,-32,-35,-25,328,362,'asa'),B(32,40,-35,-25,328,362,'asa'),B(-40,40,-35,-25,354,362,'asa')],lab:[.33,-1,330,65.7]}
   ];
   const moves={lid:[[.17,.25,250],[.27,.33,40]],board:[[.17,.25,250]],holder:[[.35,.43,150]],cells:[[.35,.43,150],[.45,.51,45]],top:[[.35,.43,150],[.45,.51,85]],refl:[[.53,.61,-235]],baffle:[[.63,.71,-165]],driver:[[.63,.71,-165],[.73,.79,-75]],damp:[[.81,.87,-185]]};
@@ -294,6 +301,21 @@ const SPK=(()=>{
   function drawF(g,pr,dz,c,hi,clipZ){
     let z0=pr.z0+dz;const z1=pr.z1+dz;if(clipZ!==undefined){if(z1<=clipZ)return;z0=Math.max(z0,clipZ)}
     const s=c.s,r0=pr.r0*s,r1=pr.r1*s,a=c.P(pr.x,pr.y,z0),b=c.P(pr.x,pr.y,z1),R=c.R,rm=Math.max(r0,r1),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    if(pr.m==='pcb'){
+      // Project the 35.5 mm chord and the remaining arc at each face.
+      const angle=Math.asin(35.5/49);
+      for(const z of [z0,z1]){
+        g.beginPath();
+        for(let i=0;i<=96;i++){
+          const t=angle-(Math.PI+2*angle)*i/96;
+          const q=c.P(49*Math.cos(t),49*Math.sin(t),z);
+          if(i)g.lineTo(...q);else g.moveTo(...q);
+        }
+        g.closePath();g.fillStyle=shade('pcb',z===z0?.65:1.2,hi);g.fill();
+        g.strokeStyle=shade('pcb',.6,hi);g.lineWidth=.8;g.stroke();
+      }
+      return;
+    }
     const gr=g.createLinearGradient(m[0]-R[0]*rm,m[1]-R[1]*rm,m[0]+R[0]*rm,m[1]+R[1]*rm);
     gr.addColorStop(0,shade(pr.m,.62,hi));gr.addColorStop(.32,shade(pr.m,1.12,hi));gr.addColorStop(.7,shade(pr.m,.86,hi));gr.addColorStop(1,shade(pr.m,.52,hi));
     g.fillStyle=gr;g.beginPath();g.ellipse(a[0],a[1],Math.max(r0,.1),Math.max(r0*c.st,.1),c.r,0,TAU);g.fill();
@@ -359,7 +381,7 @@ const SEC=(()=>{
     g.strokeStyle=prt;g.lineWidth=Math.max(2,4*k);for(const sg of[1,-1]){g.beginPath();g.moveTo(X(sg*66),Z(5));g.lineTo(X(sg*62),Z(-89));g.stroke()}
     // lid + board (move together)
     const L=z=>z+lt;
-    rect(-36.5,28.5,L(306.4),L(308),s.ant?rgba('rgb(232,80,15)',.4+.6*s.ant):'#1f6b43');rect(-28.5,20.5,L(281.4),L(306.4),'#25282c');
+    rect(-49,49,L(306.4),L(308),s.ant?rgba('rgb(232,80,15)',.4+.6*s.ant):'#1f6b43');rect(-39,-28,L(281.4),L(306.4),'#25282c');rect(-13,6,L(289.4),L(306.4),'#25282c');rect(4,32,L(299.4),L(306.4),'#25282c');
     sym(52.4,55,L(285),L(320),prt);sym(63.3,65.7,L(308),L(320),prt);rect(-65.7,65.7,L(320),L(328),prt);
     rect(31,49,L(294),L(336),'#d2401c');rect(-40,-32,L(328),L(362),prt);rect(32,40,L(328),L(362),prt);rect(-40,40,L(354),L(362),prt);
     const bo=s.bleed>0&&s.bleed<1?1:0;rect(-23,-17,L(322)+bo*0,L(331)+8*smooth(Math.min(s.bleed*3,1))*(1-seg(p,.58,.6)),C.dark?'#c9ced3':'#9aa0a6');

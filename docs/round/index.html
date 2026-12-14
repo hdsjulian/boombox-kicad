@@ -123,6 +123,14 @@ details.all>summary:focus-visible{outline:2px solid var(--accent);outline-offset
 @media(max-width:520px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted);font:400 13px "IBM Plex Sans",sans-serif}.stack td:empty{display:none}}
+.hero .nf{color:#d6e2db;margin-top:18px;line-height:1.6}
+.hero .nf a{color:inherit}
+#power{scroll-margin-top:100px;padding-block:32px}
+#power h2{margin:0 0 16px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.paths article{border-top:2px solid var(--accent);padding-top:12px}
+.paths h3{margin:0;font:500 15px var(--mono);color:var(--accent)}
+.paths p{margin:8px 0 0;line-height:1.55}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -130,18 +138,28 @@ footer.col{padding:40px max(16px,4vw) 60px;color:var(--muted);font-size:14px}
 <body>
 <div class="toc">
   <b>Round speaker board</b>
-  <nav aria-label="Sections"><a href="#scene">3D model</a><a href="#parts">Every part</a><a href="../board/">Square board</a><a href="../">The whole speaker</a></nav>
+  <nav aria-label="Sections"><a href="#power">Power</a><a href="#scene">3D model</a><a href="#parts">Every part</a><a href="../board/">Square board</a><a href="../">The whole speaker</a></nav>
   <button class="btn" id="motionBtn" type="button" aria-pressed="false">Show as still frames</button>
 </div>
 
 <header class="hero">
   <div class="col">
     <h1>The round speaker board, part by part</h1>
-    <p class="lead">The battery drives the amplifier. A 5 V USB-C cable powers the logic and can top up the pack. Scroll to lift the parts off the board and follow the sound from a microSD card to the driver.</p>
+    <p class="lead">The battery drives the amplifier. The new 5 V USB-C input is designed for programming and battery top-ups. It no longer requests 15 V. Scroll to lift the parts off the board and follow the sound from a microSD card to the driver.</p>
     <div class="facts"><div><b>Ø98 mm</b>with one flat edge</div><div><b>194 parts</b>on one face</div><div><b>4 layers</b>1.6 mm board</div><div><b>22 steps</b>including free exploration</div></div>
 <p class="nf"><b>Placement study · Unrouted</b> The four mounting holes match the square version. Plug clearance, thermal paths and routing still need review. C53, U7, U14, J1, J2, J8 and J10 use simplified shapes. <a href="../board/">Compare the square board</a>.</p>
   </div>
 </header>
+
+<section class="col" id="power">
+  <h2>Where the power goes</h2>
+  <div class="paths">
+    <article><h3>USB-C → charger → pack</h3><p>U14 reads the current the source offers. U13 can charge the protected pack with the panel switch off. Charging stays disabled until firmware enables it and the temperature checks pass.</p></article>
+    <article><h3>USB or pack → 3.3 V</h3><p>The charger also supplies U8, which powers the ESP32, audio converter and card. USB alone is intended for programming and diagnostics. The old 5 V shield pin is disconnected.</p></article>
+    <article><h3>Pack → 12 V → amplifier</h3><p>U7 boosts the battery voltage even during USB playback. The pack supplies the peaks and can lose charge at high volume. Playback requires a battery.</p></article>
+  </div>
+  <p><strong>For faster turnaround, use the external chargers.</strong> At a steady 2 A, a 47 Ah pack would need at least 23½ hours from empty. The charger’s default 10-hour fast-charge timer may end a session earlier. The charging firmware and hardware still need testing.</p>
+</section>
 
 <div class="scene" id="scene" style="--len:22">
   <div class="stage"><div class="plate">
@@ -193,7 +211,7 @@ const BLK={usb:'USB-C power in',bat:'Battery and switch',boost:'12 V boost',logi
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const root=document.documentElement,q=document.getElementById('q'),blk=document.getElementById('blk'),rows=document.getElementById('rows'),cnt=document.getElementById('cnt');
 blk.insertAdjacentHTML('beforeend',Object.entries(BLK).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join(''));
-window.__parts=fetch('parts.json').then(r=>r.json());
+window.__parts=fetch('parts.json?v=5v-194').then(r=>r.json());
 window.__parts.then(P=>{
   rows.innerHTML=P.map(p=>`<tr tabindex="0" data-r="${esc(p[0])}" data-b="${esc(p[7])}"><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td>${esc(p[8])}${p[10]?' <span class="nf">not fitted</span>':''}</td><td class="dim">${esc(BLK[p[7]]||'')}</td><td class="dim">${p[2]==='F'?'top':'underside'}</td></tr>`).join('');
   const filt=()=>{const t=q.value.trim().toLowerCase(),b=blk.value;let n=0;for(const tr of rows.rows){const ok=(!b||tr.dataset.b===b)&&(!t||tr.textContent.toLowerCase().includes(t));tr.hidden=!ok;if(ok)n++}cnt.textContent=n+' of '+P.length};
@@ -346,7 +364,7 @@ async function boot(){
   for(const p of P)PART[p.r]=p;
 
   const prog=x=>{if(x.total)loadEl.textContent=`Loading the 3D parts… ${(x.loaded/1e6).toFixed(1)} of ${(x.total/1e6).toFixed(1)} MB`};let gl=null;
-  for(const u of['parts.glb']){gl=await new GLTFLoader().loadAsync(u,prog)}
+  for(const u of['parts.glb?v=5v-194']){gl=await new GLTFLoader().loadAsync(u,prog)}
   const g=gl.scene;g.scale.setScalar(1000);g.position.set(-132.5,-.8,-132.5);sc.add(g);
   g.traverse(o=>{if(PART[o.name]&&!PART[o.name].obj){const p=PART[o.name];p.obj=o;p.unit=.001;o.userData.ref=o.name}if(o.isMesh)o.material.side=THREE.DoubleSide});
   for(const p of P)if(!p.obj&&!p.dnp){const s=stand(p);if(s){p.obj=s;p.unit=1;s.userData.ref=p.r}}
