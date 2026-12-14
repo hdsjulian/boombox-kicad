@@ -1,0 +1,25 @@
+Variant, driver, reflector, mic+USB, residual volume (mm^3)
+A faital  45       false -0.000004
+A faital  45       true  -0.000004
+A faital  60       false -0.000004
+A faital  60       true  -0.000004
+A faital  trumpet  false -0.000004
+A faital  trumpet  true  -0.000004
+A dayton  45       false -0.000004
+A dayton  45       true  -0.000004
+A dayton  60       false -0.000004
+A dayton  60       true  -0.000004
+A dayton  trumpet  false -0.000004
+A dayton  trumpet  true  -0.000004
+B faital  45       false -0.000004
+B faital  45       true  -0.000004
+B faital  60       false -0.000004
+B faital  60       true  -0.000004
+B faital  trumpet  false -0.000004
+B faital  trumpet  true  -0.000004
+B dayton  45       false -0.000004
+B dayton  45       true  -0.000004
+B dayton  60       false -0.000004
+B dayton  60       true  -0.000004
+B dayton  trumpet  false -0.000004
+B dayton  trumpet  true  -0.000004

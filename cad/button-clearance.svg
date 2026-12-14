@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="780" viewBox="0 0 1040 780">
+<rect width="1040" height="780" fill="#faf8f2"/>
+<clipPath id="window"><rect x="44" y="126" width="514" height="565"/></clipPath>
+<g clip-path="url(#window)">
+<path transform="translate(720 140) scale(9.8 -9.798534798534797)" fill="#126d76" fill-rule="evenodd" d="
+M -62.7,-78 L -66,-78 L -66,-0 L -62.7,-0 z
+M -51.15,-4 L -56,-4 L -56,-78 L -59.3,-78 L -59.3,-0 L -51.15,-0
+ z
+M 59.3,-78 L 56,-78 L 56,-4 L -34.85,-4 L -34.85,-0 L 59.3,-0
+ z
+M 66,-78 L 62.7,-78 L 62.7,-0 L 66,-0 z
+"/>
+<path transform="translate(720 140) scale(9.8 -9.798534798534797)" fill="#c35a38" fill-rule="evenodd" d="
+M -35.1,-4 L -32,-4 L -32,-30 L -54,-30 L -54,-4 L -50.9,-4
+ L -50.9,-0 L -35.1,-0 z
+"/>
+<path transform="translate(720 140) scale(9.8 -9.798534798534797)" fill="#14835e" fill-rule="evenodd" d="
+M 35.5,-37.6 L -49,-37.6 L -49,-36 L 35.5,-36 z
+"/>
+<path transform="translate(720 140) scale(9.8 -9.798534798534797)" fill="#344651" fill-rule="evenodd" d="
+M -34.8,-54.6 L -44.3,-54.6 L -44.3,-37.6 L -34.8,-37.6 z
+M -8.45,-48.6 L -17.55,-48.6 L -17.55,-37.6 L -8.45,-37.6 z
+M -19.33,-44.6 L -34.37,-44.6 L -34.37,-37.6 L -19.33,-37.6 z
+M 12.03,-43.6 L 5.62,-43.6 L 5.62,-37.6 L 12.03,-37.6 z
+M 5.001,-41.1 L -0.859,-41.1 L -0.859,-37.6 L 5.001,-37.6 z
+M 18.391,-41.1 L 12.531,-41.1 L 12.531,-37.6 L 18.391,-37.6 z
+M -6.31,-40.1 L -7.77,-40.1 L -7.77,-37.6 L -6.31,-37.6 z
+M 28.33,-40.1 L 26.87,-40.1 L 26.87,-37.6 L 28.33,-37.6 z
+M 30.46,-40.1 L 29,-40.1 L 29,-37.6 L 30.46,-37.6 z
+"/>
+<path transform="translate(720 140) scale(9.8 -9.798534798534797)" fill="#c18b26" fill-rule="evenodd" d="
+M -38.15,-36 L -39.85,-36 L -39.85,-33.5 L -38.15,-33.5 z
+"/>
+</g>
+<text x="52" y="47" text-anchor="start" fill="#007472" font-family="Helvetica" font-weight="700" font-size="15">ROUND PCB    /    LID SECTION    /    mm</text>
+<text x="52" y="92" text-anchor="start" fill="#172d33" font-family="Helvetica" font-weight="700" font-size="36">Button and speaker socket</text>
+<line x1="52" y1="114" x2="988" y2="114" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<line x1="377.0" y1="159.5970695970696" x2="564" y2="159.5970695970696" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<line x1="564" y1="159.5970695970696" x2="606" y2="152" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<text x="620" y="157" text-anchor="start" fill="#193d45" font-family="Helvetica" font-weight="700" font-size="19">Printed roof</text>
+<text x="620" y="181" text-anchor="start" fill="#48606a" font-family="Helvetica" font-weight="400" font-size="15">4 mm wall · 32 mm PCB posts</text>
+<line x1="298.59999999999997" y1="288.74175824175825" x2="564" y2="288.74175824175825" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<line x1="564" y1="288.74175824175825" x2="606" y2="275" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<text x="620" y="280" text-anchor="start" fill="#193d45" font-family="Helvetica" font-weight="700" font-size="19">Button envelope</text>
+<text x="620" y="304" text-anchor="start" fill="#48606a" font-family="Helvetica" font-weight="400" font-size="15">26 mm assumed inward reach</text>
+<line x1="337.79999999999995" y1="451.1034798534798" x2="564" y2="451.1034798534798" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<line x1="564" y1="451.1034798534798" x2="606" y2="377" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<text x="620" y="382" text-anchor="start" fill="#193d45" font-family="Helvetica" font-weight="700" font-size="19">3.5 mm nominal gap</text>
+<text x="620" y="406" text-anchor="start" fill="#48606a" font-family="Helvetica" font-weight="400" font-size="15">Between button and J2 pin tip</text>
+<line x1="337.79999999999995" y1="480.4990842490842" x2="564" y2="480.4990842490842" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<line x1="564" y1="480.4990842490842" x2="606" y2="446" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<text x="620" y="451" text-anchor="start" fill="#193d45" font-family="Helvetica" font-weight="700" font-size="19">J2 pin 1</text>
+<text x="620" y="475" text-anchor="start" fill="#48606a" font-family="Helvetica" font-weight="400" font-size="15">2.5 mm solder-side allowance</text>
+<line x1="435.79999999999995" y1="500.5860805860805" x2="564" y2="500.5860805860805" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<line x1="564" y1="500.5860805860805" x2="606" y2="512" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<text x="620" y="517" text-anchor="start" fill="#193d45" font-family="Helvetica" font-weight="700" font-size="19">Round PCB</text>
+<text x="620" y="541" text-anchor="start" fill="#48606a" font-family="Helvetica" font-weight="400" font-size="15">1.6 mm thick · components face the pack</text>
+<line x1="337.79999999999995" y1="606.4102564102564" x2="564" y2="606.4102564102564" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<line x1="564" y1="606.4102564102564" x2="606" y2="611" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<text x="620" y="616" text-anchor="start" fill="#193d45" font-family="Helvetica" font-weight="700" font-size="19">J2 speaker socket</text>
+<text x="620" y="640" text-anchor="start" fill="#48606a" font-family="Helvetica" font-weight="400" font-size="15">17 mm plug envelope</text>
+<line x1="52" y1="704" x2="988" y2="704" stroke="#8da1a7" stroke-width="1" fill="none"/>
+<text x="52" y="744" text-anchor="start" fill="#30464d" font-family="Helvetica" font-weight="400" font-size="17">Check the actual switch, nut, terminals and wire bend before printing. The orange volume is a fit gauge.</text>
+</svg>

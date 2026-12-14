@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest speaker • A / B</title><style>
+*{box-sizing:border-box}body{margin:0;color:#16333a;background:#faf8f2;font:15px system-ui}main{display:grid;grid-template-columns:280px 1fr;height:100dvh}aside{padding:30px 24px;border-right:1px solid #d6d9cd}small{color:#067971;letter-spacing:2px;font-weight:700}h1{font-size:29px;letter-spacing:-1px;margin:10px 0 24px}
+button{color:inherit;background:transparent;border:1px solid #bbc9c6;border-radius:8px;padding:10px 13px;font:inherit;cursor:pointer}button.active{background:#154f56;color:white}label{display:block;margin:18px 0}input{accent-color:#057b76;vertical-align:middle}input[type=range]{width:100%;margin:12px 0 0}p{color:#53696f;font-size:13px;line-height:1.55}.stage{position:relative;min-width:0;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#note{position:absolute;bottom:10px;text-align:center;width:100%;pointer-events:none;color:#466064;font-size:13px}#legend{display:grid;gap:8px;margin:24px 0}b{font-size:13px;font-weight:500}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+@media(max-width:680px){main{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{padding:14px;border:0}h1,small,#legend,aside p{display:none}label{display:inline-block;margin:8px 8px 0 0}label:first-of-type{display:block}button{padding:6px 10px}}
+</style>
+<main><aside><small>DN110 / PROTOTYPE</small><h1>Forest speaker</h1>
+<button id="A">A</button> <button id="B">B</button> <button id="both" class="active">Both</button> <button id="reset">Reset</button>
+<label>Explode assembly<input id="space" type="range" min="0" max="90" value="28"></label>
+<label><input id="cut" type="checkbox" checked> Cut away housing</label>
+<label><input id="shell" type="checkbox"> Hide pipe and lid</label>
+<label><input id="detail" type="checkbox"> Focus on cartridge</label>
+<div id="legend"><b><i style="background:#db882b"></i>16-cell cartridge</b><b><i style="background:#bd553a"></i>Panel clearances</b><b><i style="background:#147468"></i>Ø98 mm PCB</b><b><i style="background:#087184"></i>Printed enclosure</b><b><i style="background:#8c9ea8"></i>HT pipe</b></div>
+<p>The 32 mm posts leave 3.5 mm between the assumed 26 mm button and 2.5 mm solder tails. Verify hardware before printing.</p>
+<p>Drag to rotate. Scroll to zoom. Reference shapes omit leads, cell contacts and fasteners. The open cut reveals the internals.</p>
+</aside><div class="stage"><canvas id="canvas"></canvas><div id="note">A • Inside &nbsp; &nbsp; &nbsp; B • Above</div></div></main>
+<script>
+const pose=POSE_HERE,raw=DATA_HERE;
+const $=s=>document.getElementById(s),c=$('canvas'),gl=c.getContext('webgl2',{antialias:true});
+if(!gl){$('note').textContent='WebGL 2 unavailable. Open sections.svg instead.';throw Error('WebGL 2 required')}
+const prog=gl.createProgram();
+function shader(kind,s){let o=gl.createShader(kind);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(prog,o)}
+shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 position;
+uniform vec4 shift; uniform vec4 rot; uniform vec3 zoom;
+out vec3 local; out vec3 view;
+void main(){
+ vec3 p=position*vec3(1.,shift.w,shift.w);
+ float x=p.x*rot.x-p.y*rot.y,y=p.x*rot.y+p.y*rot.x,z=p.z+shift.y-shift.z;
+ local=p;view=vec3(x+shift.x,z*rot.z+y*rot.w,y*rot.z-z*rot.w);
+ gl_Position=vec4(view*zoom,1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float; in vec3 local; in vec3 view; uniform vec4 tint; out vec4 pixel;
+void main(){if(tint.w>0.5 && local.y<0.)discard;
+ vec3 n=normalize(cross(dFdx(view),dFdy(view)));
+ if(n.z>0.)n=-n;
+ float k=.65+.39*max(0.,dot(n,normalize(vec3(-.5,.7,-.8))))+.1*n.x;
+ pixel=vec4(tint.rgb*k,1.);}`);
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const u=s=>gl.getUniformLocation(prog,s),sh=u('shift'),ro=u('rot'),zm=u('zoom'),ti=u('tint');
+const mesh={};for(const [id,b64] of Object.entries(raw)){
+ let data=Uint8Array.from(atob(b64),x=>x.charCodeAt(0)),buf=gl.createBuffer();
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);mesh[id]=[buf,data.length/12]}
+gl.enable(gl.DEPTH_TEST);gl.enableVertexAttribArray(0);gl.clearColor(.9804,.9725,.949,1);
+let mode='both',a=.28,b=.18,z=1;
+function draw(){
+ let d=Math.min(devicePixelRatio,2),w=c.width=Math.round(c.clientWidth*d),h=c.height=Math.round(c.clientHeight*d);
+ if(!w||!h)return;
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ let e=+$('space').value,focus=$('detail').checked,vs=mode=='both'?['A','B']:[mode],height=focus?240+4*e:pose[mode=='A'?3:4]+pose[5]+10*e;
+ let k=z*1.78*Math.min(w/(vs.length*192),h/height);
+ gl.uniform3f(zm,k/w,k/h,1/1600);gl.uniform4f(ro,Math.cos(a),Math.sin(a),Math.cos(b),Math.sin(b));
+ for(let v of vs){
+ let j=+(v=='B'),seat=pose[1+j],top=pose[3+j],x=vs.length==2?(j?100:-100):0,mid=focus?seat-2+4.5*e:(pose[mode=='A'?3:4]-pose[5])/2+e;
+ function part(i,dy,col,flip=1,shell=false){
+ if(shell&&$('shell').checked)return;
+ let [buf,n]=mesh[v+i]||mesh['A'+i];
+ gl.uniform4f(sh,x,dy,mid,flip);gl.uniform4f(ti,...col.match(/../g).map(s=>parseInt(s,16)/255),+(shell&&$('cut').checked));
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,n)}
+ part(0,0,'91a7af',1,true);part(1,-e,'097e8b');part(2,-2*e,'364957');part(3,0,'cbb684');
+ part(4,-4*e,'0a7d85');part(5,-3*e,'465963');part(6,e,'006576',1,true);if(j)part(7,2*e,'178995',1,true);
+ part(8,seat+3*e,'e99438');part(9,4*e,'273d43');part(11,top-pose[7]+5*e,'178773',-1);part(13,top-pose[7]+5*e,'424b52',-1);part(12,top+6*e,'086478',-1,true);part(14,top+6*e,'bd553a',-1);
+ }}
+for(let m of ['A','B','both'])$(m).onclick=()=>{mode=m;z=1;for(let t of ['A','B','both'])$(t).classList.toggle('active',m==t);$('note').textContent=m=='both'?'A • Inside     /     B • Above':m=='A'?'A • Inside the pipe':'B • Above the pipe';draw()};
+$('reset').onclick=()=>{a=.28;b=.18;z=1;$('space').value=0;$('cut').checked=true;$('shell').checked=$('detail').checked=false;draw()};
+document.querySelectorAll('input').forEach(t=>t.oninput=draw);
+c.onpointerdown=t=>c.setPointerCapture(t.pointerId);c.onpointermove=t=>{if(c.hasPointerCapture(t.pointerId)){a+=t.movementX*.01;b=Math.max(-1.55,Math.min(1.55,b+t.movementY*.01));draw()}};
+c.onwheel=t=>{t.preventDefault();z=Math.min(5,Math.max(.5,z*Math.exp(-t.deltaY*.002)));draw()};
+new ResizeObserver(draw).observe(c);draw()
+</script></html>
