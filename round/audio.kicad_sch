@@ -4633,7 +4633,7 @@
 		)
 		(uuid "b7856751-a367-42c4-946f-32ee0324c001")
 	)
-	(text "C13-C16: input AC coupling (60 k input at 20 dB, fc about 2.7 Hz).\nC14/C16 AC-ground the N inputs: place them at the source end.\nR4 5.6k with R5 open = 20 dB master (TI Table 1).\nPLIMIT: R6 100k / R7 75k from GVDD = about 2.96 V -> output limited to about 11.8 V peak (4 x PLIMIT, TI 7.3.4),\nthe battery-mode level, so USB 15 V is not louder (about 17 W per channel into 4 Ohm). C18 1 uF per TI.\nR8 holds MUTE low (outputs enabled)."
+	(text "C13-C16: input AC coupling (60 k input at 20 dB, fc about 2.7 Hz).\nC14/C16 AC-ground the N inputs: place them at the source end.\nR4 5.6k with R5 open = 20 dB master (TI Table 1).\nPLIMIT: R6 100k / R7 75k from GVDD = about 2.96 V -> output limited to about 11.8 V peak (4 x PLIMIT, TI 7.3.4),\nthe amplifier runs from the battery boost even when USB is attached. C18 1 uF per TI.\nR8 holds MUTE low (outputs enabled)."
 		(exclude_from_sim no)
 		(at 149.86 121.92 0)
 		(effects
@@ -4644,7 +4644,7 @@
 		)
 		(uuid "cc5f6078-1f94-4ecd-afb1-687d8625ea18")
 	)
-	(text "J3: external line input pads (EXT_IN_L, GND, EXT_IN_R). Shield digital I/O is 3.3 V.\nJ4 (power + analog) and J12 (digital) go on opposite board edges: rows parallel, spacing a multiple of 2.54 mm (perfboard),\nCaution: two equal 1x7 rows also fit a shield turned 180 deg (its +5V would hit an ESP32 pin), so the shield needs a key (TBD).\nJ4 pins 4/6: the shield's analog return (AOUT_L/R) into the external side of U11, each between grounds. +5V is on only while USB-C is plugged in (U9 runs from VBUS_F).\nPWR_FLAGs sit on C1 (+3.3VA, GND), C5 (+3V3), C25 (VSYS) and J4 (+5V)."
+	(text "J3 external line input. J4.1 is intentionally open on the round 5 V version. J4.2 is 3.3 V. Verify shield keying and spacing."
 		(exclude_from_sim no)
 		(at 12.7 241.3 0)
 		(effects
@@ -5417,17 +5417,6 @@
 			(type default)
 		)
 		(uuid "e62b1824-776e-4c89-8b1e-82c5c9bdaf7f")
-	)
-	(wire
-		(pts
-			(xy 90.17 210.82)
-			(xy 87.63 210.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ed116734-56cd-44a5-a01c-28a8fff0b1b4")
 	)
 	(wire
 		(pts
@@ -11935,84 +11924,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 87.63 210.82 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "568134be-49ea-4b41-a0c8-606943e07eb2")
-		(property "Reference" "#PWR083"
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 82.78 210.82 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "78a6936e-eb0a-4a4c-961d-c712729e1066")
-		)
-		(instances
-			(project "B"
-				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/5f23a927-d7ac-4bb8-adba-62301ba2f76d"
-					(reference "#PWR083")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 307.34 71.12 0)
 		(unit 1)
@@ -12844,85 +12755,6 @@
 			(project "B"
 				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/5f23a927-d7ac-4bb8-adba-62301ba2f76d"
 					(reference "#PWR024")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 87.63 210.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "67eeb893-73e7-492e-a8b4-1757d3ae3673")
-		(property "Reference" "#FLG05"
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 87.63 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9dc6bde3-76ea-4c54-ba2f-a285137831c8")
-		)
-		(instances
-			(project "B"
-				(path "/9d6a5795-d443-47ab-92ae-46c797411a34/5f23a927-d7ac-4bb8-adba-62301ba2f76d"
-					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -24195,4 +24027,5 @@
 		)
 		(uuid "5e527322-718c-4272-90f2-740b4271fa8e")
 	)
+	(no_connect (at 90.17 210.82)(uuid "312daf18-91d9-5106-91f6-f4022180ddce"))
 )
